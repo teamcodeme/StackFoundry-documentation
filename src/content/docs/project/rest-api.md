@@ -86,7 +86,7 @@ Each takes 1 to 100 items and runs in one transaction: if one item fails, nothin
 - `BigDecimal` fields are strings, such as `"12.50"`.
 - You send a reference as an id, `authorId`, and a many-to-many as a list, `tagIds`.
 - You get a reference back as an object, such as `"author": { "id": "...", "name": "..." }`.
-- Binary fields are base64.
+- Binary fields are base64, unless [file storage](/guides/file-storage/) is on: then they have their own upload and download routes.
 - Properties the API does not know are refused.
 
 ## Concurrent edits

@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `7b5910d`, after PR 109), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `1a40356`, after PR 126), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -21,28 +21,39 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Feature | Works | Limits |
 |---|---|---|
 | REST API with filters, sorting and paging | yes | |
-| Aggregates (`count`, `sum`, `avg`, `min`, `max`, group by) | yes | relational entities only |
-| Bulk create and bulk delete | yes | 1 to 100 items, one transaction |
+| Aggregates (`count`, `sum`, `avg`, `min`, `max`, group by) | yes | also on MongoDB documents |
+| Bulk create and bulk delete | yes | 1 to 100 items, all or none; also on MongoDB documents |
 | Related records with `?include=` | yes | one level |
 | Sign-in: `jwt`, `keycloak`, `oidc` | yes | `local` sessions are planned |
 | Access policies by role, row and field | yes | field policies cover plain fields, not relationships |
-| Tenancy: `single`, `shared`, `schema`, `database` | yes | `hybrid` and federation are planned |
+| Tenancy: `single`, `shared`, `schema`, `database` | yes | `hybrid` is being built (ADR 0058); federated reads work with `shared` |
 | Audit, soft delete, drafts, read receipts, archive and active flags | yes | |
 | Optimistic locking with `@Version` | yes | |
 | Cache: Redis or Valkey | yes | |
 | Change events: NATS or MQTT | yes | tenancy single or shared; Kafka is planned |
 | Event consumers and sagas | yes | need messaging |
 | Search: Elasticsearch | yes | tenancy single or shared |
+| File storage: S3-compatible bucket | yes | `mode: api`, tenancy single or shared, no Kubernetes yet |
 | GraphQL | read-only | tenancy single or shared |
 | gRPC | read-only, with a health service | tenancy single or shared; also used between services |
 | MongoDB documents | yes, including events, search, GraphQL, gRPC and Kubernetes | `mode: api`, tenancy single or shared; [more limits](/guides/mongodb/#limits) |
 | Metrics, alert rules, tracing | yes | tracing is off by default |
+| Datadog / StatsD metrics push | yes | off until `STATSD_HOST` is set |
 | Gateway with several services | yes | `mode: api`, Keycloak or OIDC, single tenancy |
 | Calls between services over gRPC, with service accounts | yes | Keycloak |
 | Composed and open APIs at the gateway | yes | defined in files; a visual editor comes with the Studio |
 | Standby database and cluster-loss drill | yes | |
 | `AGENTS.md` for AI coding agents in every project | yes | |
-| Embedded entities (`@Embed`) | no | parsed, not generated |
+| SonarQube analysis in the generated CI | yes | runs when `SONAR_HOST_URL` is set |
+| `stackfoundry init` for a new project | yes | |
+| `stackfoundry reset` for edited files | yes | backs up your versions first |
+| Angular SDK for Ionic apps | yes | needs keycloak or oidc |
+| WSO2 API Manager project | yes | not tested against a live WSO2 |
+| Embedded entities (`@Embed`) | yes | inside MongoDB documents |
+| gRPC-Web for browsers | yes | off until `GRPC_WEB_ENABLED=true` |
+| Federated reads (`@Federated`) | yes | platform role, `shared` tenancy |
+| Usage metering per tenant, caller and route | yes | `observability.metering: true` |
+| Serverless on AWS Lambda | yes | `mode: api`; see the [guide](/guides/serverless/) for what is refused |
 
 ## Not available yet
 

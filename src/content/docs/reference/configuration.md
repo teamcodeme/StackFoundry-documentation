@@ -36,6 +36,7 @@ Secrets never go in this file. See [Environment variables](/reference/environmen
 | `frontend.provider` | `native` | `native` |
 | `auth.mode` | `jwt`, `keycloak`, `oidc` | `jwt` |
 | `tenancy.mode` | `single`, `shared`, `schema`, `database` | `single` |
+| `tenancy.federation` | `true`, `false` (needs `shared`) | `false` |
 | `persistence.relational` | `postgresql` | `postgresql` |
 | `persistence.document` | `mongodb` | off |
 
@@ -48,15 +49,20 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | Key | Values | Default |
 |---|---|---|
 | `integrations.search` | `elasticsearch` | off |
+| `integrations.storage` | `s3` | off ([file storage](/guides/file-storage/)) |
 | `integrations.cache` | `redis`, `valkey` | off |
 | `integrations.messaging` | `nats`, `mqtt` | off |
+| `integrations.apiManager` | `wso2` | off ([WSO2 API Manager](/guides/wso2/)) |
 | `api.rest` | `true` | `true` |
 | `api.graphql` | `true`, `false` | `false` |
 | `api.grpc` | `true`, `false` | `false` |
 | `observability.metrics` | `true`, `false` | `true` |
 | `observability.tracing` | `true`, `false` | `false` |
+| `observability.metering` | `true`, `false` | `false` |
 | `deployment.docker` | `true`, `false` | `true` |
 | `deployment.kubernetes` | `true`, `false` | `false` |
+| `deployment.serverless` | `aws-lambda` | off |
+| `mobile.framework` | `ionic` (needs `keycloak` or `oidc`) | off ([Ionic apps](/guides/ionic/)) |
 
 ## Security
 
@@ -77,7 +83,8 @@ Rules:
 
 - `level: standard` needs `acceptReducedSecurity: true`.
 - At `high`, encryption, the audit log and rate limiting stay on.
-- Every secret provider except `env` needs `deployment.kubernetes: true`.
+- Every secret provider except `env` needs `deployment.kubernetes: true`. The exception is `aws-secrets-manager` with `deployment.serverless`.
+- At `high` with `deployment.serverless`, the provider must be `aws-secrets-manager`.
 - At `high` on Kubernetes, `env` is not allowed.
 
 ## Disaster recovery

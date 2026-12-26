@@ -23,6 +23,12 @@ The project root is the folder above `config/`, or the config's own folder if it
 
 ## Commands
 
+**init** starts a project in a new or empty folder. It writes `config/stackfoundry.config.yaml` with the high-security defaults and a standard recovery tier, and `schema/model.jdl` with one sample entity, so `plan` and `apply` work right away. Options: `--name` (kebab-case, the folder name by default), `--frontend angular|react|nextjs` (API only without it), `--auth jwt|keycloak|oidc` and `--tenancy single|shared|schema|database`. It never overwrites: a folder that already has a config, or other files, is refused with exit code 1.
+
+```bash
+stackfoundry init book-shop --frontend react
+```
+
 **validate** checks the schema, and with a config also whether the chosen stack supports it.
 
 **inspect** prints the [model](/schema/ir/) and the capabilities. JSON is the default; `--format human` is easier to read. `--canonical` leaves out file positions.
@@ -34,6 +40,12 @@ The project root is the folder above `config/`, or the config's own folder if it
 **generate** plans and writes. It stops before writing if there is a conflict or a missing approval.
 
 **apply** does the same as `generate`, or applies a plan you saved earlier.
+
+**reset** puts the files or folders you name back exactly as the generator writes them now. Generated and shared files lose your edits, merge zones included, and your own files go back to their first version. Your versions are saved under `.stackfoundry/backups/<n>/` first. The rest of the project regenerates as usual, so an edit elsewhere still stops it, and pending migrations or approvals are not skipped. Migrations and `.stackfoundry/` are never reset. `--dry-run` shows the plan without writing.
+
+```bash
+stackfoundry reset apps/api/src/bootstrap/bootstrap.generated.ts apps/api/src/product/
+```
 
 ## Options
 

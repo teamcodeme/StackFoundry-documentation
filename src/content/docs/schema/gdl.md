@@ -63,7 +63,7 @@ The JDL validations (`minlength`, `max` and so on) also work, with patterns in q
 | `@tenancy(tenant)`, `@tenancy(global)` | who the data belongs to, in multi-tenant projects |
 | `@Version`, on a field | optimistic locking; integer or long only |
 
-`@Embed` and `@Federated` are understood by the compiler, but no generator supports them yet. What the others do is explained in [Entity features](/guides/entity-features/).
+`@Embed` works on entities held by [document entities](/guides/mongodb/#embedded-entities). `@Federated` gives platform administrators [read access across tenants](/guides/multi-tenancy/#read-across-tenants-federated-reads). What the others do is explained in [Entity features](/guides/entity-features/).
 
 ## Directives
 

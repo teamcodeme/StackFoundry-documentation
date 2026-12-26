@@ -89,6 +89,22 @@ npm run tenants:status -w apps/api
 
 These commands need the database owner's `DATABASE_URL`. A tenant whose database is behind on migrations gets 503 until it is migrated.
 
+## Read across tenants (federated reads)
+
+With `tenancy.mode: shared` and `tenancy.federation: true`, an entity marked `@Federated` gets a read-only endpoint for platform administrators:
+
+```http
+GET /api/products/federated?tenants=<tenant-id>,<tenant-id>&page=0&size=20
+```
+
+- Only tokens with the platform role (permission `platform:federated`) may call it. Tenant members get 403.
+- `tenants` lists 1 to 1000 tenant ids. Unknown, duplicate or suspended tenants are refused or left out.
+- Each item carries its `tenantId`. Field read policies still apply, so hidden fields stay hidden.
+- The query runs in a read-only transaction. PostgreSQL row-level security allows only the named tenants, through a separate `FOR SELECT` policy, so a bug cannot write or read another tenant.
+- Every call is written to the audit log as `federated.read`.
+
+`@Federated` is refused with `schema` or `database` tenancy, on global entities, with `rows: owner` policies, and on document entities.
+
 ## Export and restore one tenant
 
 `disaster-recovery/export/export-tenant.generated.sh` writes one tenant's data to an encrypted archive, and `restore-tenant.generated.sh` puts one tenant back from a backup without touching the others. See [Disaster recovery](/operations/disaster-recovery/).

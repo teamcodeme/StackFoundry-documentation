@@ -16,7 +16,7 @@ These configure the running API. Your project's `.env.example` lists the ones yo
 | `NODE_ENV` | `development` | or `test`, `production` |
 | `PORT`, `HOST` | `3000`, `0.0.0.0` | |
 | `TRUST_PROXY` | `false` | the number of proxies in front of the API (`true` means 1); set it only behind your own proxies |
-| `CORS_ORIGINS` | from the config | comma-separated; no wildcards |
+| `CORS_ORIGINS` | from the config | comma-separated; no wildcards; https only (http outside production), except `capacitor://localhost` for [Ionic apps](/guides/ionic/) |
 | `API_DOCS_ENABLED` | `true`, but `false` in production | cannot be switched on in production |
 | `RATE_LIMIT_PER_MINUTE` | `300` | `600` at standard security |
 
@@ -68,6 +68,13 @@ With the built-in sign-in:
 | `METRICS_PORT`, `METRICS_HOST` | `9464`, `0.0.0.0` | never the same port as the API |
 | `METRICS_TOKEN` | | 32 characters or more; needed in production |
 | `METRICS_AUTH_EXEMPT_PRIVATE_NETWORK` | `false` | allows no token |
+| `STATSD_HOST` | | turns on the DogStatsD push; a host name or IP address |
+| `STATSD_PORT` | `8125` | |
+| `STATSD_PREFIX` | | lower case, ending with a dot, such as `bookshop.` |
+| `STATSD_INTERVAL_MS` | `10000` | 1000 to 60000 |
+| `METERING_ENABLED` | `true` | only with `observability.metering: true` |
+| `METERING_FLUSH_MS` | `10000` | 100 to 300000 |
+| `METERING_RETENTION_DAYS` | `400` | 1 to 3650 |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | | https in production |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | | `key=value`, comma-separated |
 | `OTEL_SERVICE_NAME` | `<project>-api` | |
@@ -145,6 +152,23 @@ Consumers and sagas:
 | `SEARCH_TLS_CA_FILE` | | |
 | `SEARCH_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
 
+## File storage
+
+With `integrations.storage: s3`. See [File storage](/guides/file-storage/).
+
+| Variable | Default | Notes |
+|---|---|---|
+| `STORAGE_BUCKET` | | required |
+| `STORAGE_ENDPOINT` | | empty for AWS S3; https in production |
+| `STORAGE_PUBLIC_ENDPOINT` | | the address in download links, if clients reach storage elsewhere |
+| `STORAGE_REGION` | `us-east-1` | |
+| `STORAGE_ACCESS_KEY_ID` | | set both keys or neither (neither uses the platform role) |
+| `STORAGE_SECRET_ACCESS_KEY` | | |
+| `STORAGE_FORCE_PATH_STYLE` | `true` with an endpoint | |
+| `STORAGE_URL_TTL_SECONDS` | `60` | at most 900 |
+| `STORAGE_SERVER_SIDE_ENCRYPTION` | `AES256` on AWS, `none` with an endpoint | or `aws:kms` |
+| `STORAGE_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
+
 ## MongoDB
 
 | Variable | Default | Notes |
@@ -175,6 +199,13 @@ Consumers and sagas:
 | `GRPC_PORT` | `50051` | |
 | `GRPC_TLS_CERT_FILE`, `GRPC_TLS_KEY_FILE` | | needed in production |
 | `GRPC_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
+| `GRPC_WEB_ENABLED` | `false` | gRPC-Web for browsers on the HTTP port |
+
+## Serverless (AWS Lambda)
+
+| Variable | Default | Notes |
+|---|---|---|
+| `APP_SECRETS_ARN` | | Secrets Manager secret with the secret settings as a JSON object; read once per instance; never replaces a variable that is already set |
 
 ## References between services
 
