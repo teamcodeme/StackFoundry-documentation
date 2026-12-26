@@ -41,6 +41,12 @@ stackfoundry init book-shop --frontend react
 
 **apply** does the same as `generate`, or applies a plan you saved earlier.
 
+**reset** puts the files or folders you name back exactly as the generator writes them now. Generated and shared files lose your edits, merge zones included, and your own files go back to their first version. Your versions are saved under `.stackfoundry/backups/<n>/` first. The rest of the project regenerates as usual, so an edit elsewhere still stops it, and pending migrations or approvals are not skipped. Migrations and `.stackfoundry/` are never reset. `--dry-run` shows the plan without writing.
+
+```bash
+stackfoundry reset apps/api/src/bootstrap/bootstrap.generated.ts apps/api/src/product/
+```
+
 ## Options
 
 | Option | Works with | Meaning |

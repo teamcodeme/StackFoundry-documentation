@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `88b79a7`, after PR 122), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `f88c9d4`, after PR 123), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -46,6 +46,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | `AGENTS.md` for AI coding agents in every project | yes | |
 | SonarQube analysis in the generated CI | yes | runs when `SONAR_HOST_URL` is set |
 | `stackfoundry init` for a new project | yes | |
+| `stackfoundry reset` for edited files | yes | backs up your versions first |
 | Embedded entities (`@Embed`) | yes | inside MongoDB documents |
 | gRPC-Web for browsers | yes | off until `GRPC_WEB_ENABLED=true` |
 | Federated reads (`@Federated`) | yes | platform role, `shared` tenancy |
