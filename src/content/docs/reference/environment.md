@@ -196,6 +196,7 @@ With `integrations.storage: s3`. See [File storage](/guides/file-storage/).
 | `GRPC_PORT` | `50051` | |
 | `GRPC_TLS_CERT_FILE`, `GRPC_TLS_KEY_FILE` | | needed in production |
 | `GRPC_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
+| `GRPC_WEB_ENABLED` | `false` | gRPC-Web for browsers on the HTTP port |
 
 ## References between services
 
