@@ -35,14 +35,14 @@ Secrets never go in this file. See [Environment variables](/reference/environmen
 | `frontend.framework` | `angular`, `react`, `nextjs` | required in fullstack mode |
 | `frontend.provider` | `native` | `native` |
 | `auth.mode` | `jwt`, `keycloak`, `oidc` | `jwt` |
-| `tenancy.mode` | `single`, `shared`, `schema`, `database` | `single` |
+| `tenancy.mode` | `single`, `shared`, `schema`, `database`, `hybrid` | `single` |
 | `tenancy.federation` | `true`, `false` (needs `shared`) | `false` |
 | `persistence.relational` | `postgresql` | `postgresql` |
 | `persistence.document` | `mongodb` | off |
 
 If you set one `backend` key, set all three. `frontend` is not allowed in `api` mode.
 
-The schema also knows the names of [planned stacks](/start/status/), such as `golang`, `crudforge`, `local`, `hybrid` and `kafka`. You can validate against them, but not generate.
+The schema also knows the names of [planned stacks](/start/status/), such as `golang`, `crudforge`, `local` and `kafka`. You can validate against them, but not generate.
 
 ## Features
 

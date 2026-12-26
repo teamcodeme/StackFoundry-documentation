@@ -11,6 +11,7 @@ A tenant is a customer, or any group whose data others must not see. Choose how 
 | `shared` | its own rows, protected by row-level security | many small tenants |
 | `schema` | its own PostgreSQL schema | fewer tenants, clearer separation |
 | `database` | its own PostgreSQL database | strongest separation, separate restore |
+| `hybrid` | rows in a shared pool, or its own database for chosen tenants | many small tenants plus a few large or regulated ones |
 
 ```yaml
 tenancy:
@@ -88,6 +89,25 @@ npm run tenants:status -w apps/api
 ```
 
 These commands need the database owner's `DATABASE_URL`. A tenant whose database is behind on migrations gets 503 until it is migrated.
+
+## Shared pool plus dedicated databases (hybrid)
+
+In `hybrid` mode every tenant has a placement in the registry. New tenants start `shared`: their rows sit in the pool database with row-level security, exactly as in `shared` mode, and no database is created for them. A `dedicated` tenant has its own database with the same tables and the same row-level security.
+
+```yaml
+tenancy:
+  mode: hybrid
+```
+
+- The API picks the database per request from the tenant's placement. A tenant marked `moving`, or a dedicated tenant whose database is behind on migrations, gets 503 until it is ready again.
+- `npm run tenants:migrate -w apps/api` brings dedicated tenant databases up to date. It needs the database owner's `DATABASE_URL`.
+- Backups hold the pool and every dedicated database. Restoring one tenant works for shared tenants today.
+- As in `database` mode, a tenant's entity cannot have a relationship to a global one.
+- Not yet with `hybrid`: messaging, serverless, search, GraphQL, gRPC, MongoDB documents, file storage and federated reads.
+
+:::note
+Moving a tenant between the pool and its own database (with verification and audit), and restoring a dedicated tenant, come in the next step of ADR 0058.
+:::
 
 ## Read across tenants (federated reads)
 
