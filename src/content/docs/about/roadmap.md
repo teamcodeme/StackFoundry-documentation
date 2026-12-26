@@ -18,7 +18,7 @@ Status on 26 December 2026.
 ## Still to come in phase 5
 
 - the remaining document features in MongoDB: full-stack screens, several services, schema and database tenancy
-- more go-duck features: `stackfoundry init` and SonarQube are in review; reset, federated reads, `@Embed`, gRPC-Web, object storage, Datadog, serverless and usage metering are planned
+- more go-duck features: Datadog metrics are in review; reset, federated reads, `@Embed`, gRPC-Web, object storage, serverless and usage metering are planned
 - go-duck and JHipster as backend providers
 - native Go, Python and Laravel backends
 - service discovery and WSO2 at the gateway

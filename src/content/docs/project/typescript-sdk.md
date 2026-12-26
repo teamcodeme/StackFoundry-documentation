@@ -29,6 +29,17 @@ try {
 }
 ```
 
+The same client covers the other endpoints:
+
+```ts
+const order = await sdk.orders.get(id, { include: ['customer'] });
+const totals = await sdk.orders.aggregate({ fn: 'sum', field: 'total', groupBy: 'status' });
+const created = await sdk.books.createMany([{ title: 'A' }, { title: 'B' }]);
+await sdk.books.removeMany([id1, id2]);
+```
+
+`include` takes only relations the entity can expand, and `aggregate` only fields it can measure or group by. `list` takes `include` too.
+
 The package name is `@<project name>/contracts`. Fields, sort keys and filters are typed, so a typing mistake fails at compile time.
 
 | Option | Purpose |

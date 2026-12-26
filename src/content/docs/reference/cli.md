@@ -23,6 +23,12 @@ The project root is the folder above `config/`, or the config's own folder if it
 
 ## Commands
 
+**init** starts a project in a new or empty folder. It writes `config/stackfoundry.config.yaml` with the high-security defaults and a standard recovery tier, and `schema/model.jdl` with one sample entity, so `plan` and `apply` work right away. Options: `--name` (kebab-case, the folder name by default), `--frontend angular|react|nextjs` (API only without it), `--auth jwt|keycloak|oidc` and `--tenancy single|shared|schema|database`. It never overwrites: a folder that already has a config, or other files, is refused with exit code 1.
+
+```bash
+stackfoundry init book-shop --frontend react
+```
+
 **validate** checks the schema, and with a config also whether the chosen stack supports it.
 
 **inspect** prints the [model](/schema/ir/) and the capabilities. JSON is the default; `--format human` is easier to read. `--canonical` leaves out file positions.

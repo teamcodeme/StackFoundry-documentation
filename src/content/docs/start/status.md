@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `7b5910d`, after PR 109), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `25e20b0`, after PR 111), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -42,6 +42,8 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Composed and open APIs at the gateway | yes | defined in files; a visual editor comes with the Studio |
 | Standby database and cluster-loss drill | yes | |
 | `AGENTS.md` for AI coding agents in every project | yes | |
+| SonarQube analysis in the generated CI | yes | runs when `SONAR_HOST_URL` is set |
+| `stackfoundry init` for a new project | yes | |
 | Embedded entities (`@Embed`) | no | parsed, not generated |
 
 ## Not available yet

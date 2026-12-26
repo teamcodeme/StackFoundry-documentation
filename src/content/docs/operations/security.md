@@ -19,6 +19,8 @@ Every project is generated at `security.level: high`. The generated `security/` 
 | Containers | non-root, read-only file system, no extra privileges |
 | Backups | always encrypted |
 
+The generated Security workflow also runs SonarQube when you set the repository variable `SONAR_HOST_URL` and the secret `SONAR_TOKEN`. Settings are in `sonar-project.properties`. It does not run for pull requests from forks.
+
 In production the API refuses to start with an unsafe setting, such as a short JWT secret or a database connection without TLS. The error names the variable.
 
 ## Before you go live

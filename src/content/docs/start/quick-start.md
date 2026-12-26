@@ -7,6 +7,8 @@ You will write a small schema, generate an API from it, start it against Postgre
 
 ## 1. Describe the project
 
+`stackfoundry init book-shop` writes a starter config and schema for you. This guide writes them by hand so you can see each part.
+
 ```bash
 mkdir -p book-shop/config book-shop/jdl
 cd book-shop
