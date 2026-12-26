@@ -56,9 +56,9 @@ These are refused when you generate:
 - `mode: fullstack`, several services, and tenancy other than `single` or `shared`
 - read receipts on a document
 - relationships other than `ManyToOne` from a document
-- bulk changes and `?include=` (relational entities only for now)
+- `?include=` (relational entities only for now)
 
-[Aggregates](/project/rest-api/#aggregates), defaults, field policies, drafts, `@Version`, soft delete, change events, search, GraphQL and gRPC work on documents, and so does deployment on Kubernetes.
+[Aggregates](/project/rest-api/#aggregates), [bulk changes](/project/rest-api/#bulk-changes) (without a multi-document transaction: a failed bulk create removes what it wrote before it answers), defaults, field policies, drafts, `@Version`, soft delete, change events, search, GraphQL and gRPC work on documents, and so does deployment on Kubernetes.
 
 ## Backups
 
