@@ -27,6 +27,7 @@ curl -X PUT https://api.example.com/api/products/$ID/image \
 | `PUT /api/<resource>/{id}/<field>` | Stores the raw body. Needs the update permission. Answers with the record. |
 | `GET /api/<resource>/{id}/<field>` | Answers 302 with a presigned link to the file. Needs the read permission. |
 | `DELETE /api/<resource>/{id}/<field>` | Removes the file. Answers 204. |
+| `GET /api/<resource>/{id}/<field>/url` | Answers `{ "url": "..." }` with the same presigned link, for clients that can't follow a redirect. |
 
 The record shows `"image": { "contentType": "image/png", "size": 1234, "sha256": "..." }` or `null`. The bucket key is never shown.
 
@@ -39,6 +40,16 @@ Uploads are checked before anything is stored:
 Download links live 60 seconds by default (`STORAGE_URL_TTL_SECONDS`, at most 900). Anything that is not an image downloads as an attachment.
 
 Every upload gets a new random key, under `t/<tenant id>/` with shared tenancy. Replacing a file, removing it, or deleting the record deletes the old object. A soft-deleted record keeps its files, so a restore brings them back.
+
+## Contract and SDK
+
+The OpenAPI contract lists the file routes, with a `StoredFile` schema for the field in responses. The TypeScript SDK gets three methods per file field on the resource's client. For an `image` field:
+
+```ts
+await products.putImage(id, file, 'image/png'); // file is a Blob or ArrayBuffer
+const { url } = await products.imageUrl(id);     // for an <img src> or a download link
+await products.removeImage(id);
+```
 
 ## Running it
 
@@ -64,4 +75,3 @@ These are refused when you generate, for now:
 - tenancy `schema` or `database`
 - `deployment.kubernetes: true`
 
-The OpenAPI contract and the TypeScript SDK do not list the file routes yet.
