@@ -59,6 +59,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `observability.tracing` | `true`, `false` | `false` |
 | `deployment.docker` | `true`, `false` | `true` |
 | `deployment.kubernetes` | `true`, `false` | `false` |
+| `deployment.serverless` | `aws-lambda` | off |
 
 ## Security
 
@@ -79,7 +80,8 @@ Rules:
 
 - `level: standard` needs `acceptReducedSecurity: true`.
 - At `high`, encryption, the audit log and rate limiting stay on.
-- Every secret provider except `env` needs `deployment.kubernetes: true`.
+- Every secret provider except `env` needs `deployment.kubernetes: true`. The exception is `aws-secrets-manager` with `deployment.serverless`.
+- At `high` with `deployment.serverless`, the provider must be `aws-secrets-manager`.
 - At `high` on Kubernetes, `env` is not allowed.
 
 ## Disaster recovery

@@ -198,6 +198,12 @@ With `integrations.storage: s3`. See [File storage](/guides/file-storage/).
 | `GRPC_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
 | `GRPC_WEB_ENABLED` | `false` | gRPC-Web for browsers on the HTTP port |
 
+## Serverless (AWS Lambda)
+
+| Variable | Default | Notes |
+|---|---|---|
+| `APP_SECRETS_ARN` | | Secrets Manager secret with the secret settings as a JSON object; read once per instance; never replaces a variable that is already set |
+
 ## References between services
 
 | Variable | Default | Notes |
