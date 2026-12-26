@@ -24,8 +24,11 @@ book-shop/
 │   └── custom/                       yours
 ├── docs/                             generated notes about this project
 ├── .github/workflows/                CI, security checks and restore drill
-└── .stackfoundry/                    state used to plan the next change
+├── .stackfoundry/                    state used to plan the next change
+└── AGENTS.md                         rules for AI coding agents working in the project
 ```
+
+`AGENTS.md` tells AI coding agents which files are generated, where custom code goes, and which checks to run before a change. You may edit it; regeneration merges your edits like any shared file.
 
 ## Inside the API
 

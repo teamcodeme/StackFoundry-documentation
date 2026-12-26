@@ -17,7 +17,8 @@ Status on 26 December 2026.
 
 ## Still to come in phase 5
 
-- the remaining document features in MongoDB; defaults, field policies and drafts are in review
+- the remaining document features in MongoDB: full-stack screens, several services, schema and database tenancy
+- more go-duck features: `stackfoundry init` and SonarQube are in review; reset, federated reads, `@Embed`, gRPC-Web, object storage, Datadog, serverless and usage metering are planned
 - go-duck and JHipster as backend providers
 - native Go, Python and Laravel backends
 - service discovery and WSO2 at the gateway
@@ -29,6 +30,6 @@ The gates include full CI for every supported stack, a licence review, a securit
 
 ## Proposed: one native schema language
 
-A StackFoundry schema language has been proposed as the main format. JDL and GDL would remain as imports. Nothing is built yet, and its name and syntax are not decided.
+A StackFoundry schema language has been proposed as the main format ([ADR 0045](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0045-native-schema-language.md)). JDL and GDL would remain as imports. Nothing is built yet, and its name and syntax are not decided.
 
 The detailed plan is in the source repository: [roadmap.md](https://github.com/teamcodeme/StackFoundry/blob/development/docs/roadmap.md). Its progress notes can lag behind the code.

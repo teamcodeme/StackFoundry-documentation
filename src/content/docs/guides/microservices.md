@@ -63,6 +63,36 @@ This is allowed one way only, as `ManyToOne` or `OneToOne`, with no display fiel
 
 Deleting a product later leaves its id on old order lines. `disaster-recovery/federation/check-references.generated.sh` lists such ids.
 
+## Service accounts
+
+Each service has its own Keycloak client for calls it makes with no user behind them. The realm import in `infrastructure/keycloak/realm.generated.json` creates the clients and gives each one only the read roles it needs, such as `service:product:read`. Set `SERVICE_CLIENT_SECRET` (32 characters or more) and `SERVICE_TOKEN_URL` in the service's `.env`.
+
+## Composed APIs
+
+A file in `compositions/<name>.composition.yaml` builds a new API from calls to one or more services. The composer service runs it behind the gateway at `/api/compose/...`:
+
+```yaml
+name: product-sales
+method: GET
+path: /products/{productId}/sales
+exposure: authenticated
+rateLimit: { perMinute: 60 }
+steps:
+  product: { service: catalog, call: "GET /api/products/{path.productId}" }
+  lines:
+    service: orders
+    call: GET /api/order-lines
+    query: { productId.equals: "{product.id}", size: 100 }
+    optional: true
+response:
+  product: { id: "{product.id}", name: "{product.name}" }
+  lineCount: "{count(lines.items)}"
+```
+
+Only the fields under `response` leave the composer. Callers need the Keycloak role `api:<name>`. A step with `as: service` calls with the composer's own account, and `clients` lists machines that may call the API with client credentials.
+
+`exposure: open` publishes the API at `/open/...` without a token. It must read with `as: service`, and it is rate limited per client address and audited. Use it only for data you would show anyone.
+
 For a process that changes several services, use [events](/guides/events/) and [sagas](/guides/sagas/).
 
 ## Run it locally
@@ -80,7 +110,7 @@ done
 GATEWAY_URL=http://127.0.0.1:8080 bash tests/generated/gateway/smoke.generated.sh
 ```
 
-The project also has `infrastructure/docker/topology.generated.sh up`, which is meant to do this in one step. At the moment it does not pass the `.env` files to Compose, so it can stop with "required variable is missing". Use the loop above.
+`infrastructure/docker/topology.generated.sh up` does the same in one step and passes each service's `.env` file to Compose.
 
 Two services that both publish PostgreSQL would clash, so service databases are not published on your machine.
 

@@ -42,6 +42,8 @@ With other features:
 
 | Path | Feature |
 |---|---|
+| `GET /api/<entity>/aggregate` | [aggregates](/project/rest-api/#aggregates) |
+| `POST /api/<entity>/bulk`, `POST /api/<entity>/bulk-delete` | [bulk changes](/project/rest-api/#bulk-changes) |
 | `GET /api/<entity>/search` | [search](/guides/search/) |
 | `POST /api/graphql` | [GraphQL](/guides/graphql/) |
 | `GET /api/events` | [live events over SSE](/guides/events/#live-updates-over-sse) |
