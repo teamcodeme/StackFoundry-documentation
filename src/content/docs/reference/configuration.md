@@ -48,6 +48,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | Key | Values | Default |
 |---|---|---|
 | `integrations.search` | `elasticsearch` | off |
+| `integrations.storage` | `s3` | off ([file storage](/guides/file-storage/)) |
 | `integrations.cache` | `redis`, `valkey` | off |
 | `integrations.messaging` | `nats`, `mqtt` | off |
 | `api.rest` | `true` | `true` |

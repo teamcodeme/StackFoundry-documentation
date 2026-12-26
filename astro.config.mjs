@@ -34,7 +34,7 @@ export default defineConfig({
           label: 'Guides',
           items: [
             { label: 'Access', items: ['guides/authentication', 'guides/access-policies', 'guides/multi-tenancy'] },
-            { label: 'Features', items: ['guides/entity-features', 'guides/web-apps', 'guides/search', 'guides/cache', 'guides/mongodb', 'guides/graphql', 'guides/grpc'] },
+            { label: 'Features', items: ['guides/entity-features', 'guides/web-apps', 'guides/search', 'guides/file-storage', 'guides/cache', 'guides/mongodb', 'guides/graphql', 'guides/grpc'] },
             { label: 'Events', items: ['guides/events', 'guides/event-consumers', 'guides/sagas'] },
             { label: 'Deployment', items: ['guides/docker', 'guides/microservices', 'guides/kubernetes', 'guides/observability'] },
           ],

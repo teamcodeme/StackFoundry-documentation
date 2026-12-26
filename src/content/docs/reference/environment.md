@@ -149,6 +149,23 @@ Consumers and sagas:
 | `SEARCH_TLS_CA_FILE` | | |
 | `SEARCH_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
 
+## File storage
+
+With `integrations.storage: s3`. See [File storage](/guides/file-storage/).
+
+| Variable | Default | Notes |
+|---|---|---|
+| `STORAGE_BUCKET` | | required |
+| `STORAGE_ENDPOINT` | | empty for AWS S3; https in production |
+| `STORAGE_PUBLIC_ENDPOINT` | | the address in download links, if clients reach storage elsewhere |
+| `STORAGE_REGION` | `us-east-1` | |
+| `STORAGE_ACCESS_KEY_ID` | | set both keys or neither (neither uses the platform role) |
+| `STORAGE_SECRET_ACCESS_KEY` | | |
+| `STORAGE_FORCE_PATH_STYLE` | `true` with an endpoint | |
+| `STORAGE_URL_TTL_SECONDS` | `60` | at most 900 |
+| `STORAGE_SERVER_SIDE_ENCRYPTION` | `AES256` on AWS, `none` with an endpoint | or `aws:kms` |
+| `STORAGE_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
+
 ## MongoDB
 
 | Variable | Default | Notes |

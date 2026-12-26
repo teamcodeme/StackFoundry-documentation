@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `05f8b40`, after PR 115), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `5b0681e`, after PR 116), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -33,6 +33,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Change events: NATS or MQTT | yes | tenancy single or shared; Kafka is planned |
 | Event consumers and sagas | yes | need messaging |
 | Search: Elasticsearch | yes | tenancy single or shared |
+| File storage: S3-compatible bucket | yes | `mode: api`, tenancy single or shared, no Kubernetes yet |
 | GraphQL | read-only | tenancy single or shared |
 | gRPC | read-only, with a health service | tenancy single or shared; also used between services |
 | MongoDB documents | yes, including events, search, GraphQL, gRPC and Kubernetes | `mode: api`, tenancy single or shared; [more limits](/guides/mongodb/#limits) |
