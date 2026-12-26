@@ -36,6 +36,7 @@ Secrets never go in this file. See [Environment variables](/reference/environmen
 | `frontend.provider` | `native` | `native` |
 | `auth.mode` | `jwt`, `keycloak`, `oidc` | `jwt` |
 | `tenancy.mode` | `single`, `shared`, `schema`, `database` | `single` |
+| `tenancy.federation` | `true`, `false` (needs `shared`) | `false` |
 | `persistence.relational` | `postgresql` | `postgresql` |
 | `persistence.document` | `mongodb` | off |
 

@@ -37,6 +37,7 @@ With tenants:
 | `GET`, `PUT .../{id}/quotas` | limits | platform administrators |
 | `GET .../{id}/members` | members | platform administrators |
 | `PUT`, `DELETE .../{id}/members/{subject}` | add, change or remove a member | platform administrators |
+| `GET /api/{resource}/federated?tenants=a,b` | read a `@Federated` entity across the named tenants | platform administrators (`platform:federated`) |
 
 With other features:
 
