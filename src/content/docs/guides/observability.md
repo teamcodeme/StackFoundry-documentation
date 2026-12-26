@@ -1,0 +1,41 @@
+---
+title: Metrics and tracing
+description: Watch the application with Prometheus and OpenTelemetry.
+---
+
+## Metrics
+
+Metrics are on by default, at `http://<host>:9464/metrics`. That is a separate port, so your public address never exposes them.
+
+In production, set `METRICS_TOKEN` (at least 32 characters) and let Prometheus send it as a bearer token. If only your monitoring network can reach the port, set `METRICS_AUTH_EXEMPT_PRIVATE_NETWORK=true` instead. The API refuses to start in production without one of them.
+
+| Metric | Tells you |
+|---|---|
+| `http_server_request_duration_seconds` | request rate, errors and speed by route |
+| `stackfoundry_security_events_total` | failed sign-ins and refused requests |
+| `stackfoundry_outbox_pending_events` | events waiting for the broker |
+| `stackfoundry_outbox_oldest_pending_age_seconds` | how long the oldest one has waited |
+| `stackfoundry_backup_last_success_timestamp_seconds` | when the last backup succeeded |
+
+The backup metric is written to a file, `backup.prom`, for the node_exporter textfile collector.
+
+## Alerts
+
+Load `infrastructure/monitoring/alerts.generated.yaml` into Prometheus. It covers an API that is down, slow or failing, many refused sign-ins, late or missing backups, and events piling up. Each alert names the runbook to follow.
+
+## Tracing
+
+```yaml
+observability:
+  tracing: true
+```
+
+Then point it at an OpenTelemetry collector:
+
+```bash
+OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=https://collector.example.com:4318/v1/traces
+```
+
+Put credentials in `OTEL_EXPORTER_OTLP_TRACES_HEADERS`, not in the address. In production one in ten requests is traced; change that with `TRACING_SAMPLE_RATIO`.
+
+Traces contain the method, route and status. They contain no addresses, ids, users or request bodies. With messaging, a trace continues from the request to the published event. Database queries are not shown separately yet.

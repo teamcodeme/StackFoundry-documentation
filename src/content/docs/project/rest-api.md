@@ -1,0 +1,80 @@
+---
+title: Using the REST API
+description: Paths, lists, filters, references, errors and concurrent edits.
+---
+
+Every entity gets a path in plural kebab-case: `ProductCategory` is at `/api/product-categories`.
+
+| Request | Does |
+|---|---|
+| `GET /api/books` | lists |
+| `POST /api/books` | creates |
+| `GET /api/books/{id}` | reads one |
+| `PUT /api/books/{id}` | replaces |
+| `PATCH /api/books/{id}` | changes the fields you send |
+| `DELETE /api/books/{id}` | deletes |
+
+A `readOnly` entity has only the `GET` requests. The full contract is in `packages/contracts/openapi/openapi.generated.yaml`, and at `/api/docs` outside production.
+
+## Lists
+
+```text
+GET /api/books?page=0&size=20&sort=title,asc&price.lt=20
+```
+
+- `page` starts at 0; `size` is 1 to 100, 20 by default
+- `sort` is `field,asc` or `field,desc`, up to five times
+
+```json
+{ "items": [], "page": 0, "size": 20, "total": 0 }
+```
+
+## Filters
+
+A filter is `field.operator=value`. Several filters must all match.
+
+| Operator | Works on |
+|---|---|
+| `equals`, `notEquals`, `in` | text, numbers, dates, enums, UUIDs |
+| `contains` | text |
+| `gt`, `gte`, `lt`, `lte` | numbers, dates and times |
+| `specified` | most fields; `true` finds records that have a value |
+
+`in` takes up to 100 values separated by commas. Booleans support `equals` and `specified`; long text supports `contains` and `specified`. JSON and binary fields have no filters. An unknown field or operator gives a 400.
+
+## Values
+
+- `BigDecimal` fields are strings, such as `"12.50"`.
+- You send a reference as an id, `authorId`, and a many-to-many as a list, `tagIds`.
+- You get a reference back as an object, such as `"author": { "id": "...", "name": "..." }`.
+- Binary fields are base64.
+- Properties the API does not know are refused.
+
+## Concurrent edits
+
+Give an entity a `@Version` field to stop two people overwriting each other:
+
+```jdl
+entity Price {
+  @Version revision Integer
+  amount BigDecimal required
+}
+```
+
+Send the version you last read with your `PATCH`. If somebody changed the record since, you get 409; read it again and retry.
+
+## Errors
+
+Errors use the standard `application/problem+json` format and include a `requestId` you can look up in the logs.
+
+| Status | Usual cause |
+|---|---|
+| 400 | invalid field, filter or reference |
+| 401 | missing, expired or invalid token |
+| 403 | signed in, but not allowed |
+| 404 | no such record, or not one you may see |
+| 409 | duplicate value, stale version, record in use, or tenant quota reached |
+| 429 | too many requests |
+| 503 | something the request needs is down |
+
+The limit is 300 requests a minute at high security.

@@ -1,0 +1,37 @@
+---
+title: StackFoundry
+description: Turn one JDL or GDL schema into a secure application, and keep evolving it.
+template: splash
+hero:
+  tagline: One blueprint. Every stack. Describe your domain once, generate a secured application with a tested recovery plan, and regenerate as the model changes.
+  actions:
+    - text: Build your first API
+      link: /start/quick-start/
+      icon: right-arrow
+    - text: See what works today
+      link: /start/status/
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+StackFoundry is a development preview. It runs from a source checkout, and nothing is published to npm yet.
+
+```jdl
+entity Book {
+  title String required maxlength(200)
+  isbn String required unique minlength(13) maxlength(13)
+  price BigDecimal required min(0)
+}
+```
+
+From a schema like this you get a NestJS and PostgreSQL API with validation, access control, an audit log, metrics, migrations, encrypted backups and generated tests.
+
+## Find your way
+
+<CardGrid>
+  <LinkCard title="Write a schema" href="/schema/jdl/" description="Entities, types, validations and relationships in JDL or GDL." />
+  <LinkCard title="Change a project safely" href="/project/regenerate/" description="Plans, migrations, renames and approvals." />
+  <LinkCard title="Add your own code" href="/project/customise/" description="Which files are yours and how they plug in." />
+  <LinkCard title="Look up a setting" href="/reference/configuration/" description="Every key in stackfoundry.config.yaml." />
+</CardGrid>
