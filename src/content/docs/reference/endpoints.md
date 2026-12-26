@@ -12,6 +12,7 @@ Entity paths are described in [Using the REST API](/project/rest-api/) and [Enti
 | `GET /api/admin/policies` | the policy matrix | administrators |
 | `POST /api/admin/policies/simulate` | what a set of roles may do | administrators |
 | `GET /api/admin/audit` | the audit log | administrators |
+| `GET /api/admin/usage` | request counts (with `observability.metering`) | administrators |
 
 In fullstack mode:
 
@@ -37,6 +38,7 @@ With tenants:
 | `GET`, `PUT .../{id}/quotas` | limits | platform administrators |
 | `GET .../{id}/members` | members | platform administrators |
 | `PUT`, `DELETE .../{id}/members/{subject}` | add, change or remove a member | platform administrators |
+| `GET /api/platform/usage` | request counts for every tenant (with `observability.metering`) | platform administrators |
 | `GET /api/{resource}/federated?tenants=a,b` | read a `@Federated` entity across the named tenants | platform administrators (`platform:federated`) |
 
 With other features:

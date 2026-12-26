@@ -72,6 +72,9 @@ With the built-in sign-in:
 | `STATSD_PORT` | `8125` | |
 | `STATSD_PREFIX` | | lower case, ending with a dot, such as `bookshop.` |
 | `STATSD_INTERVAL_MS` | `10000` | 1000 to 60000 |
+| `METERING_ENABLED` | `true` | only with `observability.metering: true` |
+| `METERING_FLUSH_MS` | `10000` | 100 to 300000 |
+| `METERING_RETENTION_DAYS` | `400` | 1 to 3650 |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | | https in production |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | | `key=value`, comma-separated |
 | `OTEL_SERVICE_NAME` | `<project>-api` | |

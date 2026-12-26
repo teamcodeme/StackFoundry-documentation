@@ -30,6 +30,26 @@ STATSD_PREFIX=bookshop.
 
 Every 10 seconds the API sends them over UDP in DogStatsD format. Counters and histogram counts and sums are sent as the change since the last push, gauges as values, and labels as tags such as `route:/api/books/:id`. Tags never contain ids. The push also works with `METRICS_ENABLED=false`. UDP is not encrypted, so run the agent on the same node or pod network.
 
+## Usage metering
+
+To count usage per tenant, caller and route, turn on metering:
+
+```yaml
+observability:
+  metering: true
+```
+
+The API counts each request by hour, tenant, the caller's token subject and the route template (such as `GET /api/books/:id`). Health checks are not counted. The counts are kept in memory and written to the `usage_counter` table every 10 seconds, so a request never waits for them. A crash can lose the counts of the last 10 seconds.
+
+A tenant is charged only when the caller is a verified member. Sending a tenant header is not enough.
+
+| Endpoint | Who | Shows |
+|---|---|---|
+| `GET /api/admin/usage?from=&to=&groupBy=route` | administrators | their own tenant (or the whole app with single tenancy), grouped by `route`, `subject` or `hour` |
+| `GET /api/platform/usage?groupBy=tenant&tenant=` | platform administrators | every tenant, grouped by `tenant`, `route`, `subject` or `hour` |
+
+Each group has the number of requests, client errors, server errors and the mean duration. A range may span at most 400 days, and the default is the last 24 hours. Reading a report is written to the audit log. Rows older than `METERING_RETENTION_DAYS` are deleted. Metering is not available on [AWS Lambda](/guides/serverless/).
+
 ## Alerts
 
 Load `infrastructure/monitoring/alerts.generated.yaml` into Prometheus. It covers an API that is down, slow or failing, many refused sign-ins, late or missing backups, and events piling up. Each alert names the runbook to follow.

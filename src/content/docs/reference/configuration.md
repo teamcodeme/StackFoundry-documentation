@@ -57,6 +57,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `api.grpc` | `true`, `false` | `false` |
 | `observability.metrics` | `true`, `false` | `true` |
 | `observability.tracing` | `true`, `false` | `false` |
+| `observability.metering` | `true`, `false` | `false` |
 | `deployment.docker` | `true`, `false` | `true` |
 | `deployment.kubernetes` | `true`, `false` | `false` |
 | `deployment.serverless` | `aws-lambda` | off |
