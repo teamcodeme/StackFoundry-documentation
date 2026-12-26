@@ -18,8 +18,8 @@ Status on 26 December 2026.
 ## Still to come in phase 5
 
 - the remaining document features in MongoDB: full-stack screens, several services, schema and database tenancy
-- more go-duck features: federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123, the Ionic SDK in PR 124, the WSO2 API Manager project in PR 125 and hybrid tenancy in PR 127
-- hybrid tenancy, part 2: moving a tenant between the pool and its own database, and restoring a dedicated tenant
+- more go-duck features: federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123, the Ionic SDK in PR 124, the WSO2 API Manager project in PR 125 hybrid tenancy in PR 127 and its move tool in PR 128
+- hybrid tenancy, last parts: restoring a dedicated tenant, and Helm wiring
 - go-duck and JHipster as backend providers
 - native Go, Python and Laravel backends
 - discovery-based gateways (Kubernetes label discovery) and WSO2 in gateway topologies
