@@ -54,11 +54,11 @@ The document stores `clinicId`. The API checks on every write that the clinic ex
 These are refused when you generate:
 
 - `mode: fullstack`, several services, and tenancy other than `single` or `shared`
-- messaging, search, GraphQL and gRPC in the same project as documents
-- default values, field policies, drafts and read receipts on a document
+- read receipts on a document
 - relationships other than `ManyToOne` from a document
+- aggregates, bulk changes and `?include=` (relational entities only for now)
 
-Support for defaults, field policies and drafts is in review.
+Defaults, field policies, drafts, `@Version`, soft delete, change events, search, GraphQL and gRPC work on documents, and so does deployment on Kubernetes.
 
 ## Backups
 

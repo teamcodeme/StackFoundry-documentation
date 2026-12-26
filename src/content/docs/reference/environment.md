@@ -15,7 +15,7 @@ These configure the running API. Your project's `.env.example` lists the ones yo
 |---|---|---|
 | `NODE_ENV` | `development` | or `test`, `production` |
 | `PORT`, `HOST` | `3000`, `0.0.0.0` | |
-| `TRUST_PROXY` | `false` | `true` only behind your own proxy |
+| `TRUST_PROXY` | `false` | the number of proxies in front of the API (`true` means 1); set it only behind your own proxies |
 | `CORS_ORIGINS` | from the config | comma-separated; no wildcards |
 | `API_DOCS_ENABLED` | `true`, but `false` in production | cannot be switched on in production |
 | `RATE_LIMIT_PER_MINUTE` | `300` | `600` at standard security |
@@ -181,7 +181,10 @@ Consumers and sagas:
 | Variable | Default | Notes |
 |---|---|---|
 | `REFERENCE_<SERVICE>_URL` | `http://<service>-api:3000` | https in production |
+| `REFERENCE_<SERVICE>_GRPC_ADDR` | `<service>-api:50051` | used when the other service has gRPC |
 | `REFERENCES_TIMEOUT_MS` | `3000` | |
+| `SERVICE_CLIENT_SECRET` | | the service's own Keycloak client secret, 32+ characters |
+| `SERVICE_TOKEN_URL` | | the Keycloak token endpoint for the service account |
 | `REFERENCES_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
 
 ## Backup and recovery scripts

@@ -53,6 +53,10 @@ Every important choice has a decision record in the source repository. Read one 
 - [0036: A read-only GraphQL API over the entity services](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0036-graphql-read-api.md)
 - [0037: A read-only gRPC API](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0037-grpc-read-api.md)
 - [0044: MongoDB document entities](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0044-mongodb-document-entities.md)
+- [0045: A native schema language (proposed)](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0045-native-schema-language.md)
+- [0047: Aggregate API](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0047-aggregate-api.md)
+- [0048: Bulk operations](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0048-bulk-operations.md)
+- [0049: Expanding relations with `?include=`](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0049-include-relations.md)
 
 ## Events
 
@@ -69,6 +73,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0028: Gateway topologies: an nginx gateway and one NestJS project per service](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0028-gateway-topology.md)
 - [0035: References between microservices](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0035-cross-service-references.md)
 - [0043: Partial failure through the gateway, and the consistency matrix](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0043-partial-failure-gateway.md)
+- [0046: gRPC between services and a composition gateway](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0046-service-grpc-and-composition-gateway.md)
 - [0029: Kubernetes: a hardened Helm chart, kind checks and secret stores](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0029-kubernetes-helm.md)
 - [0032: Observability: Prometheus metrics and recovery alerts](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0032-observability-metrics.md)
 - [0033: Tracing with OpenTelemetry](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0033-tracing-opentelemetry.md)

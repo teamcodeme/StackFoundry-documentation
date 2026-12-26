@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `fbd269d`), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `7b5910d`, after PR 109), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -21,6 +21,9 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Feature | Works | Limits |
 |---|---|---|
 | REST API with filters, sorting and paging | yes | |
+| Aggregates (`count`, `sum`, `avg`, `min`, `max`, group by) | yes | relational entities only |
+| Bulk create and bulk delete | yes | 1 to 100 items, one transaction |
+| Related records with `?include=` | yes | one level |
 | Sign-in: `jwt`, `keycloak`, `oidc` | yes | `local` sessions are planned |
 | Access policies by role, row and field | yes | field policies cover plain fields, not relationships |
 | Tenancy: `single`, `shared`, `schema`, `database` | yes | `hybrid` and federation are planned |
@@ -31,11 +34,14 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Event consumers and sagas | yes | need messaging |
 | Search: Elasticsearch | yes | tenancy single or shared |
 | GraphQL | read-only | tenancy single or shared |
-| gRPC | read-only | tenancy single or shared; not on Kubernetes or behind the gateway |
-| MongoDB documents | yes | `mode: api`, tenancy single or shared; [more limits](/guides/mongodb/#limits) |
+| gRPC | read-only, with a health service | tenancy single or shared; also used between services |
+| MongoDB documents | yes, including events, search, GraphQL, gRPC and Kubernetes | `mode: api`, tenancy single or shared; [more limits](/guides/mongodb/#limits) |
 | Metrics, alert rules, tracing | yes | tracing is off by default |
 | Gateway with several services | yes | `mode: api`, Keycloak or OIDC, single tenancy |
+| Calls between services over gRPC, with service accounts | yes | Keycloak |
+| Composed and open APIs at the gateway | yes | defined in files; a visual editor comes with the Studio |
 | Standby database and cluster-loss drill | yes | |
+| `AGENTS.md` for AI coding agents in every project | yes | |
 | Embedded entities (`@Embed`) | no | parsed, not generated |
 
 ## Not available yet
@@ -44,4 +50,4 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 - the visual Studio
 - a plugin SDK
 
-A native StackFoundry schema language is proposed. JDL and GDL would stay usable as imports, so schemas you write now are not wasted.
+A native StackFoundry schema language is proposed ([ADR 0045](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0045-native-schema-language.md)). JDL and GDL would stay usable as imports, so schemas you write now are not wasted.
