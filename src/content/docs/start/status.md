@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `a0b4a45`, after PR 112), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `a84eab8`, after PR 113), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -21,7 +21,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Feature | Works | Limits |
 |---|---|---|
 | REST API with filters, sorting and paging | yes | |
-| Aggregates (`count`, `sum`, `avg`, `min`, `max`, group by) | yes | relational entities only |
+| Aggregates (`count`, `sum`, `avg`, `min`, `max`, group by) | yes | also on MongoDB documents |
 | Bulk create and bulk delete | yes | 1 to 100 items, one transaction |
 | Related records with `?include=` | yes | one level |
 | Sign-in: `jwt`, `keycloak`, `oidc` | yes | `local` sessions are planned |
