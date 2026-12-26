@@ -1,0 +1,32 @@
+{
+  "name": "jdl",
+  "displayName": "JDL / GDL",
+  "scopeName": "source.jdl",
+  "aliases": ["gdl"],
+  "patterns": [
+    { "name": "comment.block.jdl", "begin": "/\\*", "end": "\\*/" },
+    { "name": "comment.line.double-slash.jdl", "match": "//.*$" },
+    { "name": "string.regexp.jdl", "match": "(?<=\\()/(?:\\\\.|[^/\\\\\\n])+/(?=\\))" },
+    { "name": "string.quoted.double.jdl", "match": "\"[^\"\\n]*\"" },
+    { "name": "string.quoted.single.jdl", "match": "'[^'\\n]*'" },
+    { "name": "entity.name.function.decorator.jdl", "match": "@[A-Za-z][A-Za-z0-9]*" },
+    {
+      "match": "\\b(entity|enum|relationship)\\s+([A-Za-z][A-Za-z0-9_]*)",
+      "captures": { "1": { "name": "keyword.control.jdl" }, "2": { "name": "entity.name.type.jdl" } }
+    },
+    {
+      "name": "keyword.control.jdl",
+      "match": "\\b(application|deployment|config|entities|to|with|except|required|unique|default|open|paginate|filter|readOnly|search|softDelete|archived|microservice|dto|service)\\b"
+    },
+    {
+      "name": "support.function.jdl",
+      "match": "\\b(minlength|maxlength|minbytes|maxbytes|min|max|pattern)(?=\\()"
+    },
+    {
+      "name": "support.type.jdl",
+      "match": "\\b(String|Integer|Long|BigDecimal|Float|Double|Boolean|LocalDate|LocalTime|ZonedDateTime|Instant|Duration|UUID|Blob|AnyBlob|ImageBlob|TextBlob|Json|JSON|List|string|text|int|integer|long|float|double|bool|boolean|date|time|datetime|instant|uuid|json|jsonb|blob)\\b"
+    },
+    { "name": "constant.language.jdl", "match": "\\b(true|false|TRUE|FALSE)\\b" },
+    { "name": "constant.numeric.jdl", "match": "\\b[0-9]+(\\.[0-9]+)?\\b" }
+  ]
+}

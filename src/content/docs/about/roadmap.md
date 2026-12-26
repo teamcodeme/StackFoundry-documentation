@@ -1,0 +1,34 @@
+---
+title: Roadmap
+description: What is done, what is being built and what comes before 1.0.
+---
+
+| Phase | Contents | Status |
+|---|---|---|
+| 0 | Foundation and release rules | done |
+| 1 | Compiler, config and CLI | done |
+| 2 | NestJS backend | done |
+| 3 | Safe regeneration | done |
+| 4 | Web apps, access policies, tenancy, cache | done |
+| 5 | Microservices, Kubernetes, events, search, MongoDB, more backends | in progress |
+| 6 | Studio, plugins, version 1.0 | planned |
+
+Status on 26 December 2026.
+
+## Still to come in phase 5
+
+- the remaining document features in MongoDB; defaults, field policies and drafts are in review
+- go-duck and JHipster as backend providers
+- native Go, Python and Laravel backends
+- service discovery and WSO2 at the gateway
+- CRUDForge as an Angular provider
+
+## Before 1.0
+
+The gates include full CI for every supported stack, a licence review, a security review, recorded recovery drills, and packages on npm. Until then, expect changes that need attention when you upgrade.
+
+## Proposed: one native schema language
+
+A StackFoundry schema language has been proposed as the main format. JDL and GDL would remain as imports. Nothing is built yet, and its name and syntax are not decided.
+
+The detailed plan is in the source repository: [roadmap.md](https://github.com/teamcodeme/StackFoundry/blob/development/docs/roadmap.md). Its progress notes can lag behind the code.
