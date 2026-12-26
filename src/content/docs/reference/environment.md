@@ -68,6 +68,10 @@ With the built-in sign-in:
 | `METRICS_PORT`, `METRICS_HOST` | `9464`, `0.0.0.0` | never the same port as the API |
 | `METRICS_TOKEN` | | 32 characters or more; needed in production |
 | `METRICS_AUTH_EXEMPT_PRIVATE_NETWORK` | `false` | allows no token |
+| `STATSD_HOST` | | turns on the DogStatsD push; a host name or IP address |
+| `STATSD_PORT` | `8125` | |
+| `STATSD_PREFIX` | | lower case, ending with a dot, such as `bookshop.` |
+| `STATSD_INTERVAL_MS` | `10000` | 1000 to 60000 |
 | `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` | | https in production |
 | `OTEL_EXPORTER_OTLP_TRACES_HEADERS` | | `key=value`, comma-separated |
 | `OTEL_SERVICE_NAME` | `<project>-api` | |

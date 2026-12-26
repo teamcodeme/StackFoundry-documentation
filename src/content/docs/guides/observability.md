@@ -19,6 +19,17 @@ In production, set `METRICS_TOKEN` (at least 32 characters) and let Prometheus s
 
 The backup metric is written to a file, `backup.prom`, for the node_exporter textfile collector.
 
+## Datadog and StatsD
+
+To push the same metrics to a Datadog agent, or any StatsD server that reads tags, set `STATSD_HOST`:
+
+```bash
+STATSD_HOST=datadog-agent
+STATSD_PREFIX=bookshop.
+```
+
+Every 10 seconds the API sends them over UDP in DogStatsD format. Counters and histogram counts and sums are sent as the change since the last push, gauges as values, and labels as tags such as `route:/api/books/:id`. Tags never contain ids. The push also works with `METRICS_ENABLED=false`. UDP is not encrypted, so run the agent on the same node or pod network.
+
 ## Alerts
 
 Load `infrastructure/monitoring/alerts.generated.yaml` into Prometheus. It covers an API that is down, slow or failing, many refused sign-ins, late or missing backups, and events piling up. Each alert names the runbook to follow.
