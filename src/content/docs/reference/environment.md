@@ -16,7 +16,7 @@ These configure the running API. Your project's `.env.example` lists the ones yo
 | `NODE_ENV` | `development` | or `test`, `production` |
 | `PORT`, `HOST` | `3000`, `0.0.0.0` | |
 | `TRUST_PROXY` | `false` | the number of proxies in front of the API (`true` means 1); set it only behind your own proxies |
-| `CORS_ORIGINS` | from the config | comma-separated; no wildcards |
+| `CORS_ORIGINS` | from the config | comma-separated; no wildcards; https only (http outside production), except `capacitor://localhost` for [Ionic apps](/guides/ionic/) |
 | `API_DOCS_ENABLED` | `true`, but `false` in production | cannot be switched on in production |
 | `RATE_LIMIT_PER_MINUTE` | `300` | `600` at standard security |
 

@@ -18,7 +18,7 @@ Status on 26 December 2026.
 ## Still to come in phase 5
 
 - the remaining document features in MongoDB: full-stack screens, several services, schema and database tenancy
-- more go-duck features: the Ionic SDK is planned (federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123)
+- more go-duck features: federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123 and the Ionic SDK in PR 124
 - go-duck and JHipster as backend providers
 - native Go, Python and Laravel backends
 - service discovery and WSO2 at the gateway

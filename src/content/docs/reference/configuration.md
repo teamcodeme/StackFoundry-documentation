@@ -61,6 +61,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `deployment.docker` | `true`, `false` | `true` |
 | `deployment.kubernetes` | `true`, `false` | `false` |
 | `deployment.serverless` | `aws-lambda` | off |
+| `mobile.framework` | `ionic` (needs `keycloak` or `oidc`) | off ([Ionic apps](/guides/ionic/)) |
 
 ## Security
 
