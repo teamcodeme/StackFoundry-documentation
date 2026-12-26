@@ -52,6 +52,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `integrations.storage` | `s3` | off ([file storage](/guides/file-storage/)) |
 | `integrations.cache` | `redis`, `valkey` | off |
 | `integrations.messaging` | `nats`, `mqtt` | off |
+| `integrations.apiManager` | `wso2` | off ([WSO2 API Manager](/guides/wso2/)) |
 | `api.rest` | `true` | `true` |
 | `api.graphql` | `true`, `false` | `false` |
 | `api.grpc` | `true`, `false` | `false` |

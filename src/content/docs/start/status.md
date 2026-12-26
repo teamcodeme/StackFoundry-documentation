@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `aede5cc`, after PR 124), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `ccee3d5`, after PR 125), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -48,6 +48,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | `stackfoundry init` for a new project | yes | |
 | `stackfoundry reset` for edited files | yes | backs up your versions first |
 | Angular SDK for Ionic apps | yes | needs keycloak or oidc |
+| WSO2 API Manager project | yes | not tested against a live WSO2 |
 | Embedded entities (`@Embed`) | yes | inside MongoDB documents |
 | gRPC-Web for browsers | yes | off until `GRPC_WEB_ENABLED=true` |
 | Federated reads (`@Federated`) | yes | platform role, `shared` tenancy |
