@@ -49,6 +49,8 @@ relationship ManyToOne {
 
 The document stores `clinicId`. The API checks on every write that the clinic exists and that the caller may read it. Deleting the clinic later does not change the patient.
 
+Reads can show the referenced record in full with `?include=clinic` (the name without `Id`), on one record and on lists. The caller needs read permission on the referenced entity, or the request gets 403; unknown or repeated names get 400.
+
 ## Limits
 
 These are refused when you generate:
@@ -56,9 +58,8 @@ These are refused when you generate:
 - `mode: fullstack`, several services, and tenancy other than `single` or `shared`
 - read receipts on a document
 - relationships other than `ManyToOne` from a document
-- `?include=` (relational entities only for now)
 
-[Aggregates](/project/rest-api/#aggregates), [bulk changes](/project/rest-api/#bulk-changes) (without a multi-document transaction: a failed bulk create removes what it wrote before it answers), defaults, field policies, drafts, `@Version`, soft delete, change events, search, GraphQL and gRPC work on documents, and so does deployment on Kubernetes.
+[Aggregates](/project/rest-api/#aggregates), `?include=`, [bulk changes](/project/rest-api/#bulk-changes) (without a multi-document transaction: a failed bulk create removes what it wrote before it answers), defaults, field policies, drafts, `@Version`, soft delete, change events, search, GraphQL and gRPC work on documents, and so does deployment on Kubernetes.
 
 ## Backups
 
