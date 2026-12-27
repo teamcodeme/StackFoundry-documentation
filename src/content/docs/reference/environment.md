@@ -60,6 +60,15 @@ With the built-in sign-in:
 | `AUTH_SESSION_HOURS` | `12` | 1 to 720 |
 | `RATE_LIMIT_LOGIN_PER_MINUTE` | `10` | |
 
+## Logs
+
+| Variable | Default | Notes |
+|---|---|---|
+| `APP_ENVIRONMENT` | `NODE_ENV` | the name of this deployment, such as `staging` |
+| `LOG_FORMAT` | `json` in production, else `text` | |
+| `LOG_LEVEL` | `info` | `error`, `warn`, `info` or `debug` |
+| `LOG_REQUESTS` | `true` | one line for each answered request |
+
 ## Metrics and tracing
 
 | Variable | Default | Notes |

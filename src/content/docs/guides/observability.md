@@ -1,7 +1,27 @@
 ---
-title: Metrics and tracing
-description: Watch the application with Prometheus and OpenTelemetry.
+title: Logs, metrics and tracing
+description: Watch the application with structured logs, a live status, Prometheus and OpenTelemetry.
 ---
+
+## Logs
+
+In production the API writes one JSON object per line to standard output, ready for Docker, Kubernetes or a log agent to collect. Elsewhere it writes readable text. Set `LOG_FORMAT` to `json` or `text` to choose.
+
+Every line has `time`, `level`, `service`, `environment`, `logger` and `message`, and during a request `requestId`. With tracing on, it also has `traceId`. Each answered request gets one line:
+
+```json
+{"time":"2026-12-27T10:00:00.000Z","level":"info","service":"bookshop-api","environment":"staging","logger":"request","message":"GET /api/books/:id 200","requestId":"…","method":"GET","route":"/api/books/:id","status":200,"ms":12}
+```
+
+The line has the route, never the address that was called, and no headers, bodies or users. Successful health checks are left out. Turn these lines off with `LOG_REQUESTS=false`.
+
+Set `APP_ENVIRONMENT`, for example to `staging`, to tell deployments apart. The name appears on logs, metrics and traces. In the Helm chart it is `global.environment`.
+
+## Live system status
+
+Administrators can look at a running system without a monitoring stack. `GET /api/admin/status` shows the load of the instance that answers, its requests of the last minute, and whether the database, cache, broker, search engine and file storage respond. `GET /api/admin/status/stream` sends the same every two seconds as server-sent events. With tenants, the address is `/api/platform/status` and it needs the platform role.
+
+The status is not available on [AWS Lambda](/guides/serverless/). For history and alerts, use the metrics below.
 
 ## Metrics
 
