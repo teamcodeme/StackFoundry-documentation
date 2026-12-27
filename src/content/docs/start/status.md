@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 26 December 2026 (commit `1a40356`, after PR 126), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 26 December 2026 (commit `59ac6a1`, after PR 128), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -26,7 +26,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Related records with `?include=` | yes | one level |
 | Sign-in: `jwt`, `keycloak`, `oidc` | yes | `local` sessions are planned |
 | Access policies by role, row and field | yes | field policies cover plain fields, not relationships |
-| Tenancy: `single`, `shared`, `schema`, `database` | yes | `hybrid` is being built (ADR 0058); federated reads work with `shared` |
+| Tenancy: `single`, `shared`, `schema`, `database`, `hybrid` | yes | `hybrid` moves tenants with `tenants:move`; restoring a dedicated tenant is being built (ADR 0058); federated reads work with `shared` |
 | Audit, soft delete, drafts, read receipts, archive and active flags | yes | |
 | Optimistic locking with `@Version` | yes | |
 | Cache: Redis or Valkey | yes | |

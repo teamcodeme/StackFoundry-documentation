@@ -11,6 +11,7 @@ A tenant is a customer, or any group whose data others must not see. Choose how 
 | `shared` | its own rows, protected by row-level security | many small tenants |
 | `schema` | its own PostgreSQL schema | fewer tenants, clearer separation |
 | `database` | its own PostgreSQL database | strongest separation, separate restore |
+| `hybrid` | rows in a shared pool, or its own database for chosen tenants | many small tenants plus a few large or regulated ones |
 
 ```yaml
 tenancy:
@@ -88,6 +89,33 @@ npm run tenants:status -w apps/api
 ```
 
 These commands need the database owner's `DATABASE_URL`. A tenant whose database is behind on migrations gets 503 until it is migrated.
+
+## Shared pool plus dedicated databases (hybrid)
+
+In `hybrid` mode every tenant has a placement in the registry. New tenants start `shared`: their rows sit in the pool database with row-level security, exactly as in `shared` mode, and no database is created for them. A `dedicated` tenant has its own database with the same tables and the same row-level security.
+
+```yaml
+tenancy:
+  mode: hybrid
+```
+
+- The API picks the database per request from the tenant's placement. A tenant marked `moving`, or a dedicated tenant whose database is behind on migrations, gets 503 until it is ready again.
+- `npm run tenants:migrate -w apps/api` brings dedicated tenant databases up to date. It needs the database owner's `DATABASE_URL`.
+- Backups hold the pool and every dedicated database. Restoring one tenant works for shared tenants today.
+
+Move a tenant with the database owner's `DATABASE_URL`:
+
+```bash
+npm run tenants:move -w apps/api -- "$TENANT" dedicated   # or: shared
+```
+
+While it moves, the tenant gets 503. Its rows are copied in one transaction, every table's row count is checked against the source, and only then does the tenant switch and the old copy get deleted. Each move is written to the audit log. If a move stops halfway, run the same command again. A database emptied by moving back to `shared` is kept.
+- As in `database` mode, a tenant's entity cannot have a relationship to a global one.
+- Not yet with `hybrid`: messaging, serverless, search, GraphQL, gRPC, MongoDB documents, file storage and federated reads.
+
+:::note
+Restoring one dedicated tenant from a backup, and Helm wiring for hybrid, come in the next steps of ADR 0058.
+:::
 
 ## Read across tenants (federated reads)
 
