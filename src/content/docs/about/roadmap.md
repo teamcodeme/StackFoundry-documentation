@@ -21,7 +21,7 @@ Status on 27 December 2026.
 - more go-duck features: federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123, the Ionic SDK in PR 124, the WSO2 API Manager project in PR 125 hybrid tenancy in PR 127 and its move tool in PR 128
 - hybrid tenancy, last parts: restoring a dedicated tenant, and Helm wiring
 - native Go, Java and Python backends, in that order. Each must pass the same tests as NestJS ([the feature list](https://github.com/teamcodeme/StackFoundry/blob/development/docs/architecture/backend-conformance.md)). .NET is the first candidate after 1.0
-- structured logs, shared rate limits, live system status and Google Cloud Run
+- Google Cloud Run next to AWS Lambda (structured logs, shared rate limits and the live status arrived in PR 133)
 - discovery-based gateways (Kubernetes label discovery) and WSO2 in gateway topologies
 - CRUDForge as an Angular provider
 
@@ -29,8 +29,8 @@ Status on 27 December 2026.
 
 The gates include full CI for every supported stack, a licence review, a security review, recorded recovery drills, and packages on npm. Until then, expect changes that need attention when you upgrade.
 
-## Proposed: one native schema language
+## Planned: Blueprint, our own schema language
 
-A StackFoundry schema language has been proposed as the main format ([ADR 0045](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0045-native-schema-language.md)). JDL and GDL would remain as imports. Nothing is built yet, and its name and syntax are not decided.
+Blueprint (`.blueprint` files) is planned as the main format ([ADR 0045](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0045-native-schema-language.md)). JDL and GDL would remain as imports. Nothing is built yet, and the syntax for relationships is not decided.
 
 The detailed plan is in the source repository: [roadmap.md](https://github.com/teamcodeme/StackFoundry/blob/development/docs/roadmap.md). Its progress notes can lag behind the code.

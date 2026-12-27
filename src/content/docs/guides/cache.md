@@ -12,6 +12,10 @@ Lists and single records are then cached for 60 seconds. A write through the API
 
 Set `CACHE_URL`, and `CACHE_ENCRYPTION_KEY` with the output of `openssl rand -base64 32`. Cached values are encrypted. Without `CACHE_URL` the API works, only without a cache.
 
+## Rate limits across replicas
+
+With a cache, all replicas of the API count a client's requests together, sign-in attempts included. Without one, each replica counts by itself, so the real limit grows with the number of replicas. If the cache does not answer, each replica counts by itself until it is back.
+
 ## Good to know
 
 - Entries are separated by tenant and by the caller's roles. One person never gets a response made for another with different rights.
