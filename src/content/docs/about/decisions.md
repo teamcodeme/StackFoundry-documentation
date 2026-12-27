@@ -13,6 +13,8 @@ Every important choice has a decision record in the source repository. Read one 
 - [0010: Versioned working branches](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0010-versioned-branch-strategy.md)
 - [0012: StackFoundry product name](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0012-stackfoundry-name.md)
 - [0007: Polyglot backend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0007-polyglot-backend-targets.md)
+- [0060: Backend languages for v1.0](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0060-v1-backend-languages.md)
+- [0063: One feature contract for every backend language](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0063-backend-conformance.md)
 - [0004: Selectable frontend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0004-frontend-targets.md)
 - [0005: CRUDForge as optional Angular provider](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0005-crudforge-provider.md)
 
@@ -74,6 +76,9 @@ Every important choice has a decision record in the source repository. Read one 
 - [0035: References between microservices](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0035-cross-service-references.md)
 - [0043: Partial failure through the gateway, and the consistency matrix](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0043-partial-failure-gateway.md)
 - [0046: gRPC between services and a composition gateway](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0046-service-grpc-and-composition-gateway.md)
+- [0059: Managed gateway](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0059-managed-gateway.md)
+- [0061: Gateway plans, versions, usage and declared requests](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0061-gateway-plans-versions-usage.md)
+- [0062: Admin screen of the managed gateway](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0062-gateway-admin-screen.md)
 - [0029: Kubernetes: a hardened Helm chart, kind checks and secret stores](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0029-kubernetes-helm.md)
 - [0032: Observability: Prometheus metrics and recovery alerts](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0032-observability-metrics.md)
 - [0033: Tracing with OpenTelemetry](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0033-tracing-opentelemetry.md)

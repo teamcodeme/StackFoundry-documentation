@@ -13,15 +13,15 @@ description: What is done, what is being built and what comes before 1.0.
 | 5 | Microservices, Kubernetes, events, search, MongoDB, more backends | in progress |
 | 6 | Studio, plugins, version 1.0 | planned |
 
-Status on 26 December 2026.
+Status on 27 December 2026.
 
 ## Still to come in phase 5
 
 - the remaining document features in MongoDB: full-stack screens, several services, schema and database tenancy
 - more go-duck features: federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123, the Ionic SDK in PR 124, the WSO2 API Manager project in PR 125 hybrid tenancy in PR 127 and its move tool in PR 128
 - hybrid tenancy, last parts: restoring a dedicated tenant, and Helm wiring
-- go-duck and JHipster as backend providers
-- native Go, Python and Laravel backends
+- native Go, Java and Python backends, in that order. Each must pass the same tests as NestJS ([the feature list](https://github.com/teamcodeme/StackFoundry/blob/development/docs/architecture/backend-conformance.md)). .NET is the first candidate after 1.0
+- structured logs, shared rate limits, live system status and Google Cloud Run
 - discovery-based gateways (Kubernetes label discovery) and WSO2 in gateway topologies
 - CRUDForge as an Angular provider
 
