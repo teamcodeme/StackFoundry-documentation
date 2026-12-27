@@ -93,6 +93,8 @@ Only the fields under `response` leave the composer. Callers need the Keycloak r
 
 `exposure: open` publishes the API at `/open/...` without a token. It must read with `as: service`, and it is rate limited per client address and audited. Use it only for data you would show anyone.
 
+To make, open and close APIs without generating again, and to give partners access, use the [managed gateway](/guides/managed-gateway/).
+
 For a process that changes several services, use [events](/guides/events/) and [sagas](/guides/sagas/).
 
 ## Run it locally

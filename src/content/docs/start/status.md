@@ -11,7 +11,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 
 | Area | Works | Not yet |
 |---|---|---|
-| Backend | NestJS (native) | Go, Java, Python, Laravel; go-duck and JHipster as providers |
+| Backend | NestJS (native) | Go, Java and Python for 1.0; .NET after it |
 | Web app | Angular, React with Vite, Next.js (all native) | CRUDForge as a provider |
 | Database | PostgreSQL; MongoDB for `@Document` entities | other relational databases |
 | Deployment | Docker Compose, Kubernetes with Helm | serverless, OpenShift, Docker Swarm |
@@ -41,7 +41,8 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Datadog / StatsD metrics push | yes | off until `STATSD_HOST` is set |
 | Gateway with several services | yes | `mode: api`, Keycloak or OIDC, single tenancy |
 | Calls between services over gRPC, with service accounts | yes | Keycloak |
-| Composed and open APIs at the gateway | yes | defined in files; a visual editor comes with the Studio |
+| Composed and open APIs at the gateway | yes | defined in files |
+| [Managed gateway](/guides/managed-gateway/): APIs, clients, plans and an admin screen while it runs | yes | Keycloak; copies are read-only |
 | Standby database and cluster-loss drill | yes | |
 | `AGENTS.md` for AI coding agents in every project | yes | |
 | SonarQube analysis in the generated CI | yes | runs when `SONAR_HOST_URL` is set |
