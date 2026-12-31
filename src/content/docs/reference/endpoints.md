@@ -14,6 +14,8 @@ Entity paths are described in [Using the REST API](/project/rest-api/) and [Enti
 | `GET /api/admin/audit` | the audit log | administrators |
 | `GET /api/admin/status`, `.../status/stream` | live status (single tenancy) | administrators |
 | `GET /api/admin/usage` | request counts (with `observability.metering`) | administrators |
+| `GET /api/admin/jobs`, `.../{name}/runs`, `POST .../{name}/run` | [scheduled jobs](/guides/scheduled-jobs/) (single tenancy, with `jobs: true`) | administrators |
+| `POST /api/jobs/run-due` | run what is due, for an outside scheduler | holder of `JOBS_TRIGGER_TOKEN` |
 
 In fullstack mode:
 
@@ -41,6 +43,7 @@ With tenants:
 | `PUT`, `DELETE .../{id}/members/{subject}` | add, change or remove a member | platform administrators |
 | `GET /api/platform/status`, `.../status/stream` | live status | platform administrators |
 | `GET /api/platform/usage` | request counts for every tenant (with `observability.metering`) | platform administrators |
+| `GET /api/platform/jobs`, `.../{name}/runs`, `POST .../{name}/run` | [scheduled jobs](/guides/scheduled-jobs/) | platform administrators |
 | `GET /api/{resource}/federated?tenants=a,b` | read a `@Federated` entity across the named tenants | platform administrators (`platform:federated`) |
 
 With other features:

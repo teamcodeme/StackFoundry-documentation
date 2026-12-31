@@ -69,6 +69,20 @@ With the built-in sign-in:
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` or `debug` |
 | `LOG_REQUESTS` | `true` | one line for each answered request |
 
+## Scheduled jobs
+
+With `jobs: true`.
+
+| Variable | Default | Notes |
+|---|---|---|
+| `JOBS_SCHEDULER` | `true` | `false`: this process starts no jobs by itself |
+| `JOBS_TRIGGER_TOKEN` | | 32 characters or more; turns on `POST /api/jobs/run-due` |
+| `JOBS_CONCURRENCY` | `5` | runs at the same time in one process |
+| `JOBS_POLL_MS` | `5000` | 100 to 60000 |
+| `JOBS_LEASE_MS` | `60000` | when a run counts as abandoned |
+| `JOBS_RETRY_MS` | `30000` | wait before the second attempt; longer each time |
+| `JOBS_RETENTION_DAYS` | `30` | how long ended runs are kept |
+
 ## Metrics and tracing
 
 | Variable | Default | Notes |
