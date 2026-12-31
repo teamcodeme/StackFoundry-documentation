@@ -65,6 +65,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0073: Broadcasts to many tenants](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0073-broadcasts.md)
 - [0074: One complete API contract, and a Postman collection from it](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0074-complete-contract-and-postman.md)
 - [0075: MessagePack next to JSON](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0075-messagepack.md)
+- [0076: Questions in plain language](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0076-questions-in-plain-language.md)
 - [0049: Expanding relations with `?include=`](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0049-include-relations.md)
 
 ## Events

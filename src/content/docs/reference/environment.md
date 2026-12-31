@@ -103,6 +103,21 @@ With `tenancy.federation: true` and a `@Federated` entity that has a unique fiel
 | `BROADCAST_RETRY_MS` | `10000` | wait before the first new try; it grows with each one |
 | `BROADCAST_RETENTION_DAYS` | `30` | how long finished broadcasts are kept |
 
+## Questions in plain language
+
+With `ai.provider`.
+
+| Variable | Default | Notes |
+|---|---|---|
+| `AI_API_KEY` | | without it `/api/ask` answers 503 (a local `openai-compatible` server may need none) |
+| `AI_MODEL` | `claude-opus-5-6` with `anthropic` | required with `openai-compatible` |
+| `AI_BASE_URL` | the Claude API with `anthropic` | required with `openai-compatible`; `https://` in production |
+| `AI_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | `true` allows `http://` to a model server that only your private network reaches |
+| `AI_EFFORT` | `low` with `anthropic` | `low`, `medium`, `high`, `xhigh`, `max`, or empty for a model without this setting |
+| `AI_TIMEOUT_MS` | `25000` | time for one question |
+| `AI_CONCURRENCY` | `4` | questions at the same time in one process |
+| `AI_REQUESTS_PER_MINUTE` | `10` | for each caller |
+
 ## Metrics and tracing
 
 | Variable | Default | Notes |
