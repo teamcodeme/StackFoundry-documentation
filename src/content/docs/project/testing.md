@@ -29,7 +29,7 @@ A test is also skipped when StackFoundry cannot invent a valid value, usually be
 
 `npm run test:conformance` starts the built service and talks to it only over HTTP, so the tests know nothing about the language it is written in. They prove that the [Go backend](/guides/go-backend/) behaves like the NestJS one, and Java and Python will have to pass them too. The files are in `tests/conformance`.
 
-The suites do not cover live events, brokers, gRPC, search, files, questions in plain language and references to other services yet. The generated tests above cover those for NestJS.
+The suite for live events needs a broker: set `MESSAGING_URL`. The suites do not cover event handlers, sagas, gRPC, search, files, questions in plain language and references to other services yet. The generated tests above cover those for NestJS.
 
 ## Your own tests
 

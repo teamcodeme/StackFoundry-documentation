@@ -48,7 +48,38 @@ await this.sagas.start('place-order', { orderId }, { key: orderId });
 - `key` makes a repeated start return the first saga instead of starting another.
 - Pass `manager` as well when you are inside a transaction. If it rolls back, the saga never started.
 
+## In a Go service
+
+```go title="apps/api/internal/app/sagas.go"
+type placing struct{ OrderID, ReservationID string }
+
+func Sagas(_ service.Tools) []saga.Definition {
+	return []saga.Definition{saga.Define("place-order",
+		saga.Step[placing]{
+			Name: "reserve-stock",
+			Run: func(ctx context.Context, work *saga.Work[placing]) (err error) {
+				work.Data.ReservationID, err = inventory.Reserve(ctx, work.Data.OrderID, work.IdempotencyKey)
+				return err
+			},
+			Compensate: func(ctx context.Context, work *saga.Work[placing]) error {
+				return inventory.Release(ctx, work.Data.ReservationID)
+			},
+		},
+	)}
+}
+```
+
+Start it from an event handler or a route of yours, which get `tools`:
+
+```go
+id, err := tools.Sagas.Start(ctx, "place-order", placing{OrderID: orderID}, saga.Options{Key: orderID})
+```
+
+`Options.Tx` starts the saga only if that transaction is committed.
+
 ## Rules for steps
+
+The names are those of NestJS. Go has the same ones on `work`: `work.IdempotencyKey`, `work.Data`.
 
 - **A step can run more than once.** Make it safe to repeat. Send `ctx.idempotencyKey` to other services so that they can ignore repeats.
 - **Change `ctx.data` to pass values on.** It is saved when the step succeeds.

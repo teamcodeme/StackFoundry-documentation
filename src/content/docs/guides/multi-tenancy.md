@@ -22,6 +22,8 @@ tenancy:
 StackFoundry cannot move existing data from one mode to another. Decide before you have production data.
 :::
 
+With `shared` and `hybrid`, PostgreSQL itself keeps the rows of tenants apart. It skips this for superusers and for roles with `BYPASSRLS`, so the service refuses to start with such a role in `DATABASE_URL`. Use the application role that the generated Compose file and Helm chart make, not the owner.
+
 Search, GraphQL, gRPC, messaging and MongoDB documents work with `single` and `shared` only.
 
 ## Tenant data and shared data
