@@ -30,6 +30,37 @@ If people reach the gateway at another address than `http://localhost:8080`, set
 
 Everything on the screen is also an API under `/api/gateway`. The generated `apps/composer/README.generated.md` lists its calls.
 
+## Services of other projects
+
+In Kubernetes, the gateway can also use services that another StackFoundry project deployed, in the same cluster and the same Keycloak realm. Both sides must agree.
+
+The project with the services names the namespaces that may use it:
+
+```yaml
+gateway:
+  discoverableBy: [shop]
+```
+
+The project with the gateway names the namespaces to look in:
+
+```yaml
+gateway:
+  management: true
+  discover: [finance]
+```
+
+Generate and deploy both. Then the project with the services lets the gateway read them, once. Sign in with `kcadm.sh` first:
+
+```bash
+REALM=company NAMESPACE=finance bash infrastructure/keycloak/allow-gateway.generated.sh
+```
+
+Add `--revoke` to take it away again.
+
+The admin screen now lists the services it found. Nothing is offered yet: choose **Connect** for a service, and its data can be used in new APIs, next to your own services. If the other project changes its fields later, the screen shows the difference and you decide when to take it over. A change that an API of yours cannot survive is refused.
+
+Entities in `gateway.exclude`, records that belong to their owner and fields with a read policy are never offered. Services in another cluster or realm are not found.
+
 ## Open and closed
 
 | | Address | Who may call it |

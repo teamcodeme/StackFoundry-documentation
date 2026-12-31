@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 27 December 2026 (commit `e56b3a5`, after PR 133), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 31 December 2026 (commit `abe514c`, after PR 135), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -45,6 +45,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Calls between services over gRPC, with service accounts | yes | Keycloak |
 | Composed and open APIs at the gateway | yes | defined in files |
 | [Managed gateway](/guides/managed-gateway/): APIs, clients, plans and an admin screen while it runs | yes | Keycloak; copies are read-only |
+| [Services of other projects at the gateway](/guides/managed-gateway/#services-of-other-projects) | yes | Kubernetes; one cluster and one realm; reading only |
 | Standby database and cluster-loss drill | yes | |
 | `AGENTS.md` for AI coding agents in every project | yes | |
 | SonarQube analysis in the generated CI | yes | runs when `SONAR_HOST_URL` is set |
