@@ -57,6 +57,10 @@ Compose starts SeaweedFS with a private bucket and publishes it on `127.0.0.1:83
 
 In production, use a bucket with versioning and Block Public Access, and a key that can only put, get and delete in that bucket. Leave the keys empty to use the platform's role (an IAM role or IRSA). Endpoints must be https.
 
+## If you used SeaweedFS before 31 December 2026
+
+NestJS services stored uploads there without the header that makes a browser save the file, so an uploaded HTML file opened in the browser instead. Generate again to fix it. Files that were uploaded before keep the old behaviour until they are uploaded again.
+
 ## Recovery
 
 Restore the database and the bucket to the same point in time, then check that they agree:
@@ -64,6 +68,8 @@ Restore the database and the bucket to the same point in time, then check that t
 ```sh
 DATABASE_URL=... STORAGE_BUCKET=... node disaster-recovery/storage/check-objects.generated.mjs
 ```
+
+A Go service has the check in its own program: `apps/api/bin/api files`, with the same settings.
 
 It exits 1 if a row names a file that is missing or has the wrong size. `--orphans` lists objects no row names. The steps are in `disaster-recovery/runbooks/object-storage-recovery.md`.
 
