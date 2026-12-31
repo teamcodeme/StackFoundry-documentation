@@ -3,7 +3,7 @@ title: Serverless (AWS Lambda and Google Cloud Run)
 description: Deploy the generated API to AWS Lambda or Google Cloud Run, with secrets from the platform's secret store.
 ---
 
-The API can run on a serverless platform instead of a server you keep running. `deployment.serverless` takes `aws-lambda` or `google-cloud-run`.
+The API can run on a serverless platform instead of a server you keep running. `deployment.serverless` takes `aws-lambda` or `google-cloud-run`. [Go](/guides/go-backend/) services support `google-cloud-run`; NestJS services support both.
 
 | | AWS Lambda | Google Cloud Run |
 |---|---|---|
