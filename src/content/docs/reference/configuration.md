@@ -61,6 +61,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `api.graphql` | `true`, `false` | `false` |
 | `api.grpc` | `true`, `false` | `false` |
 | `api.messagepack` | `true`, `false` | `false` ([MessagePack](/project/rest-api/#messagepack)) |
+| `ai.provider` | `anthropic`, `openai-compatible` | off ([questions in plain language](/guides/questions/)) |
 | `observability.metrics` | `true`, `false` | `true` |
 | `observability.tracing` | `true`, `false` | `false` |
 | `observability.metering` | `true`, `false` | `false` |
