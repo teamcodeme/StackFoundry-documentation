@@ -1,0 +1,87 @@
+---
+title: Go backend
+description: Generate a Go service with the same API as the NestJS one, and add your own rules to it.
+---
+
+StackFoundry can write the service in Go instead of NestJS. The API contract, the tables, the settings, the security rules and the recovery scripts are the same. Go gives you one small program: the container image is about 12 MB and starts at once.
+
+This is the first part of the Go backend. See [what it has today](#what-it-has-today) before you choose it.
+
+## Turn it on
+
+```yaml
+backend:
+  language: golang
+  framework: gin
+  provider: native
+```
+
+You need Go 1.27, and Node 22 for the tests and the contract checks. The running service needs no Node.
+
+```sh
+stackfoundry generate
+npm install
+npm run build
+npm run migration:run
+npm start
+```
+
+The generated README has the full steps, with the settings that must be there first.
+
+## Where things are
+
+| Path in `apps/api` | What it is | Who writes it |
+|---|---|---|
+| `internal/modules/<domain>/<entity>/<entity>.generated.go` | the type and the description of an entity | StackFoundry |
+| `internal/modules/<domain>/<entity>/<entity>.go` | your rules about the entity | you |
+| `internal/app/extensions.go` | your own routes | you |
+| `internal/security/policy-extensions.go` | your changes to permissions | you |
+| `internal/database/migrations/` | one SQL file per migration | StackFoundry |
+| `internal/platform/` | the code that all services share, with its tests | StackFoundry |
+
+Regeneration never overwrites the files that are yours.
+
+## Add a rule
+
+A rule gets the typed record. `BeforeSave` runs in the transaction, after all checks. An error undoes the whole request and decides the answer.
+
+```go
+func rules() record.Rules[Product] {
+	return record.Rules[Product]{
+		BeforeSave: func(_ context.Context, _ pgx.Tx, before, after *Product) error {
+			if before != nil && before.Name != after.Name {
+				return problem.Conflict("A product keeps its name.")
+			}
+			return nil
+		},
+	}
+}
+```
+
+`BeforeDelete` works the same way. `AfterCommit` runs once the change is stored.
+
+## Migrations
+
+| Command | What it does |
+|---|---|
+| `apps/api/bin/api migrate` | applies what is pending |
+| `apps/api/bin/api migrate --status` | shows it and changes nothing |
+| `apps/api/bin/api migrate --revert 1` | takes back the last one |
+
+In production use `disaster-recovery/migrations/safe-migrate.generated.sh`. It makes a backup and restores it as a check before it migrates.
+
+## Patterns
+
+A `pattern` in the schema is a JavaScript expression, because web clients use it too. StackFoundry writes it for Go with the same meaning. Look-ahead, look-behind and back-references do not exist in Go, so `generate` refuses them and names the field.
+
+## What it has today
+
+- REST for one tenant: lists, filters, [record tools](/guides/record-tools/), reports and bulk changes
+- sign-in with `jwt`, `keycloak` or `oidc`, and [access policies](/guides/access-policies/)
+- audit log, drafts, soft delete, read receipts
+- metrics, StatsD, logs, alert rules and the live system status
+- encrypted backups, restore, drills, and safe regeneration after a schema change
+
+Not yet: tenancy modes other than `single`, messaging, search, file storage, cache, GraphQL, gRPC, MongoDB, scheduled jobs, usage metering, tracing, access rules at runtime, MessagePack, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+
+A project cannot switch from NestJS to Go in place, because the migration files have another form.

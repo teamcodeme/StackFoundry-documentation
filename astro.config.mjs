@@ -34,7 +34,7 @@ export default defineConfig({
           label: 'Guides',
           items: [
             { label: 'Access', items: ['guides/authentication', 'guides/access-policies', 'guides/multi-tenancy'] },
-            { label: 'Features', items: ['guides/entity-features', 'guides/record-tools', 'guides/scheduled-jobs', 'guides/questions', 'guides/offline', 'guides/web-apps', 'guides/ionic', 'guides/search', 'guides/file-storage', 'guides/cache', 'guides/mongodb', 'guides/graphql', 'guides/grpc'] },
+            { label: 'Features', items: ['guides/entity-features', 'guides/go-backend', 'guides/record-tools', 'guides/scheduled-jobs', 'guides/questions', 'guides/offline', 'guides/web-apps', 'guides/ionic', 'guides/search', 'guides/file-storage', 'guides/cache', 'guides/mongodb', 'guides/graphql', 'guides/grpc'] },
             { label: 'Events', items: ['guides/events', 'guides/event-consumers', 'guides/sagas'] },
             { label: 'Deployment', items: ['guides/docker', 'guides/microservices', 'guides/managed-gateway', 'guides/kubernetes', 'guides/serverless', 'guides/wso2', 'guides/observability'] },
           ],
