@@ -106,6 +106,20 @@ entity Price {
 
 Send the version you last read with your `PATCH`. If somebody changed the record since, you get 409; read it again and retry.
 
+## MessagePack
+
+With `api.messagepack: true`, every route that speaks JSON also speaks [MessagePack](https://msgpack.org), a binary form of the same data:
+
+```sh
+curl http://localhost:3000/api/books -H 'Accept: application/msgpack' -H "Authorization: Bearer $TOKEN" --output books.msgpack
+```
+
+- `Accept: application/msgpack` chooses it for the answer, `Content-Type: application/msgpack` for what you send. JSON stays the default.
+- Dates and binary fields are text, as in JSON. Errors stay `application/problem+json`.
+- In the SDK, pass `messagePack: true` to `ApiClient`.
+
+It is off by default because it is not faster for everyone. In our measurement of 100 records the message was 18% smaller than JSON, but JavaScript took about four times as long to read and write it. It helps on slow networks, and with callers in Go or Java that have a fast decoder.
+
 ## Errors
 
 Errors use the standard `application/problem+json` format and include a `requestId` you can look up in the logs.
