@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 31 December 2026 (commit `abe514c`, after PR 135), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 31 December 2026 (commit `314bee1`, after PR 137), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -23,6 +23,8 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | REST API with filters, sorting and paging | yes | |
 | Aggregates (`count`, `sum`, `avg`, `min`, `max`, group by) | yes | also on MongoDB documents |
 | Bulk create and bulk delete | yes | 1 to 100 items, all or none; also on MongoDB documents |
+| [Record tools](/guides/record-tools/): export, clone, suggestions, delete impact, timeline, anonymize | yes | not on MongoDB documents yet |
+| [Trends, pivot tables and bulk changes](/guides/record-tools/#reports) | yes | not on MongoDB documents yet |
 | Related records with `?include=` | yes | one level |
 | Sign-in: `jwt`, `keycloak`, `oidc` | yes | `local` sessions are planned |
 | Access policies by role, row and field | yes | field policies cover plain fields, not relationships |

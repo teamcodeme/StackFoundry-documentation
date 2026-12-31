@@ -49,6 +49,10 @@ With other features:
 |---|---|
 | `GET /api/<entity>/aggregate` | [aggregates](/project/rest-api/#aggregates) |
 | `POST /api/<entity>/bulk`, `POST /api/<entity>/bulk-delete` | [bulk changes](/project/rest-api/#bulk-changes) |
+| `PATCH`, `PUT /api/<entity>/bulk`, `POST /api/<entity>/bulk-transition` | [changing many records](/guides/record-tools/#changing-many-records) |
+| `GET /api/<entity>/export`, `.../autocomplete`, `.../check-unique` | [record tools](/guides/record-tools/) |
+| `POST /api/<entity>/{id}/clone`, `.../anonymize`; `GET .../impact`, `.../timeline` | [record tools](/guides/record-tools/) |
+| `GET /api/<entity>/trends`, `GET /api/<entity>/pivot` | [reports](/guides/record-tools/#reports) |
 | `GET /api/<entity>/search` | [search](/guides/search/) |
 | `POST /api/graphql` | [GraphQL](/guides/graphql/) |
 | `GET /api/events` | [live events over SSE](/guides/events/#live-updates-over-sse) |
