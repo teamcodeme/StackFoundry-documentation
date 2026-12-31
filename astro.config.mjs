@@ -28,7 +28,7 @@ export default defineConfig({
         },
         {
           label: 'Your generated project',
-          items: ['project/layout', 'project/customise', 'project/regenerate', 'project/rest-api', 'project/typescript-sdk', 'project/testing'],
+          items: ['project/layout', 'project/customise', 'project/regenerate', 'project/rest-api', 'project/typescript-sdk', 'project/postman', 'project/testing'],
         },
         {
           label: 'Guides',

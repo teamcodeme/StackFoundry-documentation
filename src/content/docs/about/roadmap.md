@@ -18,7 +18,7 @@ Status on 31 December 2026.
 ## Still to come in phase 5
 
 - the remaining document features in MongoDB: full-stack screens, several services, schema and database tenancy
-- more go-duck features: federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123, the Ionic SDK in PR 124, the WSO2 API Manager project in PR 125, hybrid tenancy in PR 127 and its move tool in PR 128, structured logs, shared rate limits and the live status in PR 133, Google Cloud Run in PR 134, finding services in Kubernetes in PR 135, record tools in PR 136, reports and bulk changes in PR 137, scheduled jobs in PR 138, access rules at runtime in PR 139, broadcasts to many tenants in PR 140
+- more go-duck features: federated reads arrived in PR 120, serverless in PR 121, usage metering in PR 122, `reset` in PR 123, the Ionic SDK in PR 124, the WSO2 API Manager project in PR 125, hybrid tenancy in PR 127 and its move tool in PR 128, structured logs, shared rate limits and the live status in PR 133, Google Cloud Run in PR 134, finding services in Kubernetes in PR 135, record tools in PR 136, reports and bulk changes in PR 137, scheduled jobs in PR 138, access rules at runtime in PR 139, broadcasts to many tenants in PR 140, the Postman collection in PR 142
 - hybrid tenancy, last parts: restoring a dedicated tenant, and Helm wiring
 - native Go, Java and Python backends, in that order. Each must pass the same tests as NestJS ([the feature list](https://github.com/teamcodeme/StackFoundry/blob/development/docs/architecture/backend-conformance.md)). .NET is the first candidate after 1.0
 - WSO2 in gateway topologies

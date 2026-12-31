@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 31 December 2026 (commit `911213b`, after PR 141), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 31 December 2026 (commit `c93bf6e`, after PR 142), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -59,6 +59,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | gRPC-Web for browsers | yes | off until `GRPC_WEB_ENABLED=true` |
 | Federated reads (`@Federated`) | yes | platform role, `shared` tenancy |
 | [Broadcasts to many tenants](/guides/multi-tenancy/#save-one-record-in-many-tenants-broadcasts) | yes | `tenancy.federation: true`, every multi-tenant mode |
+| [Postman collection](/project/postman/) and complete API contract | yes | every project |
 | Usage metering per tenant, caller and route | yes | `observability.metering: true` |
 | [Access rules at runtime](/guides/access-policies/#rules-while-the-application-runs) | yes | `security.accessRules: true` |
 | [Scheduled jobs](/guides/scheduled-jobs/) | yes | `jobs: true`; not on AWS Lambda |
