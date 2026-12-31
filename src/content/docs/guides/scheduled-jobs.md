@@ -9,7 +9,7 @@ Turn jobs on in the config and generate:
 jobs: true
 ```
 
-Write your jobs in `apps/api/src/jobs/jobs.ts`. StackFoundry creates this file once and never overwrites it.
+Write your jobs in `apps/api/src/jobs/jobs.ts`, or in `apps/api/internal/app/jobs.go` of a Go service. StackFoundry creates this file once and never overwrites it.
 
 ```ts
 import type { JobDefinition } from './job.types.generated.js';
