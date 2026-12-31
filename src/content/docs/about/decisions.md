@@ -26,6 +26,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0086: Files of records in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0086-go-file-storage.md)
 - [0087: Search in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0087-go-search.md)
 - [0088: The read-only GraphQL API in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0088-go-graphql.md)
+- [0089: Go services on Kubernetes](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0089-go-kubernetes.md)
 - [0004: Selectable frontend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0004-frontend-targets.md)
 - [0005: CRUDForge as optional Angular provider](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0005-crudforge-provider.md)
 
