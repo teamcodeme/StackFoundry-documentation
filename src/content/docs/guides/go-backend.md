@@ -91,10 +91,11 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - the read-only [gRPC](/guides/grpc/) API with its health check, and gRPC-Web for browsers
 - [MessagePack](/project/rest-api/) next to JSON, and [access rules](/guides/access-policies/) that administrators change while the service runs
 - [scheduled jobs](/guides/scheduled-jobs/): write them in `internal/app/jobs.go`; each time runs once over all replicas
+- the [response cache](/guides/cache/), encrypted and apart per tenant, and one rate limit for all replicas
 - audit log, drafts, soft delete, read receipts
 - metrics, StatsD, logs, alert rules and the live system status, [usage metering](/guides/observability/#usage-metering) and [tracing](/guides/observability/#tracing)
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), search, file storage, cache, GraphQL, MongoDB, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), search, file storage, GraphQL, MongoDB, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
