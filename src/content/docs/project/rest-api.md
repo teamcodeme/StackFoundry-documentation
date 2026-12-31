@@ -15,7 +15,11 @@ Every entity gets a path in plural kebab-case: `ProductCategory` is at `/api/pro
 | `DELETE /api/books/{id}` | deletes |
 | `GET /api/books/aggregate` | counts or sums, see [Aggregates](#aggregates) |
 | `POST /api/books/bulk` | creates up to 100 |
+| `PATCH /api/books/bulk` | changes up to 100 |
+| `PUT /api/books/bulk` | replaces up to 100 |
 | `POST /api/books/bulk-delete` | deletes up to 100 |
+
+Every entity also has an export, clone, trends, pivot tables and more: see [Records and reports](/guides/record-tools/).
 
 A `readOnly` entity has only the `GET` requests. The full contract is in `packages/contracts/openapi/openapi.generated.yaml`, and at `/api/docs` outside production.
 
@@ -79,7 +83,7 @@ POST /api/books/bulk          { "items": [ { "title": "A" }, { "title": "B" } ] 
 POST /api/books/bulk-delete   { "ids": [ "…", "…" ] }
 ```
 
-Each takes 1 to 100 items and runs in one transaction: if one item fails, nothing changes. Every item is checked and audited as if you had sent it alone. Bulk delete answers 204.
+Each takes 1 to 100 items and runs in one transaction: if one item fails, nothing changes. Every item is checked and audited as if you had sent it alone. Bulk delete answers 204. You can also [change many records](/guides/record-tools/#changing-many-records) at once.
 
 ## Values
 

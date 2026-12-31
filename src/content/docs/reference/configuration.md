@@ -81,7 +81,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `security.cors.origins` | list of exact http(s) addresses | `[]` |
 | `security.policies.<Entity>` | see [Access policies](/guides/access-policies/) | |
 
-Each policy can have `read`, `create`, `update` and `delete` (role lists), `rows` (`all` or `owner`), `rowsBypass` (roles) and `fields.<name>.read` and `.write` (roles).
+Each policy can have `read`, `create`, `update` and `delete` (role lists), `rows` (`all` or `owner`), `rowsBypass` (roles) and `fields.<name>.read` and `.write` (roles). `fields.<name>.personal: true` marks personal data that [anonymize](/guides/record-tools/#anonymize) removes.
 
 Rules:
 

@@ -35,10 +35,12 @@ The same client covers the other endpoints:
 const order = await sdk.orders.get(id, { include: ['customer'] });
 const totals = await sdk.orders.aggregate({ fn: 'sum', field: 'total', groupBy: 'status' });
 const created = await sdk.books.createMany([{ title: 'A' }, { title: 'B' }]);
+await sdk.books.updateMany([{ id: id1, title: 'A2' }]);
 await sdk.books.removeMany([id1, id2]);
+const file = await sdk.books.export({ format: 'xlsx' });   // a Blob
 ```
 
-`include` takes only relations the entity can expand, and `aggregate` only fields it can measure or group by. `list` takes `include` too.
+`include` takes only relations the entity can expand, and `aggregate` only fields it can measure or group by. `list` takes `include` too. The other [record tools and reports](/guides/record-tools/) have a method each: `autocomplete`, `checkUnique`, `clone`, `impact`, `timeline`, `anonymize`, `trends`, `pivot`, `replaceMany` and `transition`.
 
 The package name is `@<project name>/contracts`. Fields, sort keys and filters are typed, so a typing mistake fails at compile time.
 

@@ -58,6 +58,8 @@ Every important choice has a decision record in the source repository. Read one 
 - [0045: A native schema language (proposed)](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0045-native-schema-language.md)
 - [0047: Aggregate API](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0047-aggregate-api.md)
 - [0048: Bulk operations](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0048-bulk-operations.md)
+- [0069: Record tools](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0069-record-tools.md)
+- [0070: Reports and bulk changes](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0070-reports-and-bulk-changes.md)
 - [0049: Expanding relations with `?include=`](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0049-include-relations.md)
 
 ## Events
