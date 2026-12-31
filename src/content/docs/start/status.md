@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 31 December 2026 (commit `ea5718e`, after PR 147), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 31 December 2026 (commit `05988fc`, after PR 148), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -11,12 +11,14 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 
 | Area | Works | Not yet |
 |---|---|---|
-| Backend | NestJS (native) | Go, Java and Python for 1.0; .NET after it |
+| Backend | NestJS (native); [Go](/guides/go-backend/) (native, first part) | the rest of Go, then Java and Python for 1.0; .NET after it |
 | Web app | Angular, React with Vite, Next.js (all native) | CRUDForge as a provider |
 | Database | PostgreSQL; MongoDB for `@Document` entities | other relational databases |
 | Deployment | Docker Compose, Kubernetes with Helm | serverless, OpenShift, Docker Swarm |
 
 ## Features on NestJS
+
+For Go, see [what it has today](/guides/go-backend/#what-it-has-today).
 
 | Feature | Works | Limits |
 |---|---|---|

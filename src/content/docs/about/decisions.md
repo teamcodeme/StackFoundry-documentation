@@ -15,6 +15,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0007: Polyglot backend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0007-polyglot-backend-targets.md)
 - [0060: Backend languages for v1.0](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0060-v1-backend-languages.md)
 - [0063: One feature contract for every backend language](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0063-backend-conformance.md)
+- [0078: The native Go backend, part 1](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0078-native-go-backend.md)
 - [0004: Selectable frontend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0004-frontend-targets.md)
 - [0005: CRUDForge as optional Angular provider](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0005-crudforge-provider.md)
 

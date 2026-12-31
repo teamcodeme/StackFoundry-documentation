@@ -29,8 +29,8 @@ Secrets never go in this file. See [Environment variables](/reference/environmen
 
 | Key | Values | Default |
 |---|---|---|
-| `backend.language` | `nodejs` | `nodejs` |
-| `backend.framework` | `nestjs` | `nestjs` |
+| `backend.language` | `nodejs`, `golang` | `nodejs` |
+| `backend.framework` | `nestjs`, or `gin` for Go | `nestjs` |
 | `backend.provider` | `native` | `native` |
 | `frontend.framework` | `angular`, `react`, `nextjs` | required in fullstack mode |
 | `frontend.provider` | `native` | `native` |
@@ -40,9 +40,9 @@ Secrets never go in this file. See [Environment variables](/reference/environmen
 | `persistence.relational` | `postgresql` | `postgresql` |
 | `persistence.document` | `mongodb` | off |
 
-If you set one `backend` key, set all three. `frontend` is not allowed in `api` mode.
+If you set one `backend` key, set all three. [Go](/guides/go-backend/) does not have every feature yet. `frontend` is not allowed in `api` mode.
 
-The schema also knows the names of [planned stacks](/start/status/), such as `golang`, `crudforge`, `local` and `kafka`. You can validate against them, but not generate.
+The schema also knows the names of [planned stacks](/start/status/), such as `java`, `crudforge`, `local` and `kafka`. You can validate against them, but not generate.
 
 ## Features
 
