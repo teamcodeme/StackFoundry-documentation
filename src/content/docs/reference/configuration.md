@@ -54,6 +54,8 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `integrations.messaging` | `nats`, `mqtt` | off |
 | `gateway.management` | `true`, `false` (needs several services and Keycloak) | `false` ([managed gateway](/guides/managed-gateway/)) |
 | `gateway.exclude` | a list of entities | empty |
+| `gateway.discover` | namespaces to look for services of other projects (needs `gateway.management` and Kubernetes) | empty ([services of other projects](/guides/managed-gateway/#services-of-other-projects)) |
+| `gateway.discoverableBy` | namespaces whose gateway may use these services | empty |
 | `integrations.apiManager` | `wso2` | off ([WSO2 API Manager](/guides/wso2/)) |
 | `api.rest` | `true` | `true` |
 | `api.graphql` | `true`, `false` | `false` |

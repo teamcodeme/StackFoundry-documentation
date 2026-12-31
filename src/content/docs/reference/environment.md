@@ -228,6 +228,16 @@ With `integrations.storage: s3`. See [File storage](/guides/file-storage/).
 | `SERVICE_TOKEN_URL` | | the Keycloak token endpoint for the service account |
 | `REFERENCES_TLS_EXEMPT_PRIVATE_NETWORK` | `false` | |
 
+## Gateway that finds services in Kubernetes
+
+Set on the composer. The Helm chart fills in the namespaces.
+
+| Variable | Default | Notes |
+|---|---|---|
+| `GATEWAY_DISCOVERY_NAMESPACES` | | namespaces to look in, separated by commas; works inside Kubernetes only |
+| `GATEWAY_DISCOVERY_MS` | `30000` | time between two searches |
+| `COMPOSER_DISCOVERY_CLIENT_SECRET` | | secret of the Keycloak client `composer-discovery`, 32+ characters |
+
 ## Backup and recovery scripts
 
 | Variable | Used for |
