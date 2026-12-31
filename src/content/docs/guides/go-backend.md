@@ -5,7 +5,7 @@ description: Generate a Go service with the same API as the NestJS one, and add 
 
 StackFoundry can write the service in Go instead of NestJS. The API contract, the tables, the settings, the security rules and the recovery scripts are the same. Go gives you one small program: the container image is about 12 MB and starts at once.
 
-This is the first part of the Go backend. See [what it has today](#what-it-has-today) before you choose it.
+The Go backend is not complete yet. See [what it has today](#what-it-has-today) before you choose it.
 
 ## Turn it on
 
@@ -70,18 +70,25 @@ func rules() record.Rules[Product] {
 
 In production use `disaster-recovery/migrations/safe-migrate.generated.sh`. It makes a backup and restores it as a check before it migrates.
 
+## Tenants and the database role
+
+With `tenancy.mode: shared`, PostgreSQL itself keeps the records of tenants apart. It skips this protection for superusers and for roles with `BYPASSRLS`, without a warning. So the service refuses to start with such a role in `DATABASE_URL`. Use the application role `app`, which the generated Compose file makes.
+
+`npm test` is different: it makes a database and a role of its own, so there `DATABASE_URL` needs a role with `CREATEDB` and `CREATEROLE`.
+
 ## Patterns
 
 A `pattern` in the schema is a JavaScript expression, because web clients use it too. StackFoundry writes it for Go with the same meaning. Look-ahead, look-behind and back-references do not exist in Go, so `generate` refuses them and names the field.
 
 ## What it has today
 
-- REST for one tenant: lists, filters, [record tools](/guides/record-tools/), reports and bulk changes
+- REST: lists, filters, [record tools](/guides/record-tools/), reports and bulk changes
 - sign-in with `jwt`, `keycloak` or `oidc`, and [access policies](/guides/access-policies/)
+- one tenant, or [many tenants](/guides/multi-tenancy/) in one database (`tenancy.mode: shared`), with quotas and with restore and export of one tenant
 - audit log, drafts, soft delete, read receipts
 - metrics, StatsD, logs, alert rules and the live system status
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: tenancy modes other than `single`, messaging, search, file storage, cache, GraphQL, gRPC, MongoDB, scheduled jobs, usage metering, tracing, access rules at runtime, MessagePack, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), messaging, search, file storage, cache, GraphQL, gRPC, MongoDB, scheduled jobs, usage metering, tracing, access rules at runtime, MessagePack, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
