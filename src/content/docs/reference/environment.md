@@ -118,6 +118,14 @@ With `ai.provider`.
 | `AI_CONCURRENCY` | `4` | questions at the same time in one process |
 | `AI_REQUESTS_PER_MINUTE` | `10` | for each caller |
 
+## Offline clients
+
+With `offline.entities`.
+
+| Variable | Default | Notes |
+|---|---|---|
+| `SYNC_RETENTION_DAYS` | `90` | how long a device may be away before it has to fetch everything again |
+
 ## Metrics and tracing
 
 | Variable | Default | Notes |

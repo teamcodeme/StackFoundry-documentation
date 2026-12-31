@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 31 December 2026 (commit `db3a868`, after PR 144), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 31 December 2026 (commit `7873229`, after PR 145), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -25,6 +25,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Bulk create and bulk delete | yes | 1 to 100 items, all or none; also on MongoDB documents |
 | [Record tools](/guides/record-tools/): export, clone, suggestions, delete impact, timeline, anonymize | yes | not on MongoDB documents yet |
 | [Trends, pivot tables and bulk changes](/guides/record-tools/#reports) | yes | not on MongoDB documents yet |
+| [Offline clients](/guides/offline/) | yes | tenancy `single` and `shared`; not on MongoDB documents or behind a gateway yet |
 | [Questions in plain language](/guides/questions/) | yes | not on MongoDB documents or behind a gateway yet; not measured with a real model |
 | Related records with `?include=` | yes | one level |
 | Sign-in: `jwt`, `keycloak`, `oidc` | yes | `local` sessions are planned |

@@ -60,6 +60,7 @@ With other features:
 | `GET /api/<entity>/export`, `.../autocomplete`, `.../check-unique` | [record tools](/guides/record-tools/) |
 | `POST /api/<entity>/{id}/clone`, `.../anonymize`; `GET .../impact`, `.../timeline` | [record tools](/guides/record-tools/) |
 | `GET /api/<entity>/trends`, `GET /api/<entity>/pivot` | [reports](/guides/record-tools/#reports) |
+| `GET /api/sync` | [changes for offline clients](/guides/offline/) |
 | `POST /api/ask` | [questions in plain language](/guides/questions/) |
 | `GET /api/<entity>/search` | [search](/guides/search/) |
 | `POST /api/graphql` | [GraphQL](/guides/graphql/) |
