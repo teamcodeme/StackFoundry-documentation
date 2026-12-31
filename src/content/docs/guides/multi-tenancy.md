@@ -131,7 +131,26 @@ GET /api/products/federated?tenants=<tenant-id>,<tenant-id>&page=0&size=20
 - The query runs in a read-only transaction. PostgreSQL row-level security allows only the named tenants, through a separate `FOR SELECT` policy, so a bug cannot write or read another tenant.
 - Every call is written to the audit log as `federated.read`.
 
-`@Federated` is refused with `schema` or `database` tenancy, on global entities, with `rows: owner` policies, and on document entities.
+Reading across tenants needs shared tenancy. Global entities, entities with `rows: owner` and document entities cannot be `@Federated`.
+
+## Save one record in many tenants (broadcasts)
+
+With `tenancy.federation: true`, a platform administrator can also save one record of a `@Federated` entity in many tenants, such as a price or a standard category. This works in every multi-tenant mode.
+
+```http
+POST /api/products/broadcast
+
+{ "match": "sku", "record": { "sku": "A-1", "name": "Lamp", "price": "19.90" }, "tenants": ["<tenant-id>"] }
+```
+
+- `match` names a unique field. A tenant that already has a record with this value gets it replaced; the others get a new one. An entity without a unique field cannot be broadcast.
+- `record` is the whole record, checked like a normal request. References to records of one tenant are refused.
+- Leave out `tenants` to reach every tenant that is active now. Tenants you make later do not get it.
+- The answer is `202`. Every tenant then has its own result: `succeeded`, `failed` with the reason, `skipped` or `superseded` by a newer version. One tenant never stops the others.
+- Temporary errors are tried again up to eight times. The newest version of a record always wins.
+- Quotas, events, search and the audit log of each tenant work as for a normal change.
+
+Follow it at `GET /api/platform/broadcasts/{id}` and `.../{id}/deliveries?status=failed`. After you correct the reason, `POST .../{id}/retry` tries the failed and skipped tenants again. The generated runbook `disaster-recovery/runbooks/broadcasts.md` covers a wrong record and a restore.
 
 ## Export and restore one tenant
 

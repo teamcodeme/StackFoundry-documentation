@@ -62,6 +62,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0070: Reports and bulk changes](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0070-reports-and-bulk-changes.md)
 - [0071: Scheduled jobs](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0071-scheduled-jobs.md)
 - [0072: Access rules at runtime](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0072-access-rules-at-runtime.md)
+- [0073: Broadcasts to many tenants](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0073-broadcasts.md)
 - [0049: Expanding relations with `?include=`](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0049-include-relations.md)
 
 ## Events
