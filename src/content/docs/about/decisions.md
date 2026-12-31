@@ -29,6 +29,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0089: Go services on Kubernetes](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0089-go-kubernetes.md)
 - [0090: Go services on Google Cloud Run](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0090-go-cloud-run.md)
 - [0091: Questions in plain language in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0091-go-questions-in-plain-language.md)
+- [0092: Offline clients in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0092-go-offline-clients.md)
 - [0004: Selectable frontend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0004-frontend-targets.md)
 - [0005: CRUDForge as optional Angular provider](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0005-crudforge-provider.md)
 
