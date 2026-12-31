@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 31 December 2026 (commit `3650c69`, after PR 146), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 31 December 2026 (commit `ea5718e`, after PR 147), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -62,6 +62,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Federated reads (`@Federated`) | yes | platform role, `shared` tenancy |
 | [Broadcasts to many tenants](/guides/multi-tenancy/#save-one-record-in-many-tenants-broadcasts) | yes | `tenancy.federation: true`, every multi-tenant mode |
 | [Postman collection](/project/postman/) and complete API contract | yes | every project |
+| [Conformance suites](/project/testing/#conformance-suites) | yes | every project |
 | [MessagePack next to JSON](/project/rest-api/#messagepack) | yes | `api.messagepack: true` |
 | Usage metering per tenant, caller and route | yes | `observability.metering: true` |
 | [Access rules at runtime](/guides/access-policies/#rules-while-the-application-runs) | yes | `security.accessRules: true` |

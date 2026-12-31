@@ -11,6 +11,7 @@ StackFoundry writes tests for the code it generates. They run against real servi
 | `npm run test:unit` | validators and mappers |
 | `npm run test:contract` | the API behaves as its OpenAPI file says |
 | `npm run test:security` | sign-in, policies, hardening, audit log and rate limits |
+| `npm run test:conformance` | the running service, over HTTP only, does what the API contract promises |
 | `npm run test:dr` | backup, restore, point-in-time recovery and migration rollback |
 | `npm run test:tenancy` | tenants cannot reach each other's data (multi-tenant projects) |
 | `npm run test:web` | web app unit tests (fullstack) |
@@ -23,6 +24,12 @@ Use a database made for tests. The suites create and change data, and the recove
 Tests for optional parts need the service they test. Give its address in `TEST_CACHE_URL`, `TEST_MESSAGING_URL`, `TEST_SEARCH_URL`, `TEST_MONGO_URL` or `KEYCLOAK_TEST_URL`. On your machine most of these tests skip without it; in CI they fail.
 
 A test is also skipped when StackFoundry cannot invent a valid value, usually because of a strict `pattern`. The output says which field. Cover that entity in your own tests.
+
+## Conformance suites
+
+`npm run test:conformance` starts the built service and talks to it only over HTTP, so the tests know nothing about the language it is written in. They are how a Go, Java or Python backend will prove that it behaves like the NestJS one. The files are in `tests/conformance`.
+
+The suites do not cover live events, brokers, gRPC, search, files, questions in plain language and references to other services yet. The generated tests above cover those for NestJS.
 
 ## Your own tests
 
