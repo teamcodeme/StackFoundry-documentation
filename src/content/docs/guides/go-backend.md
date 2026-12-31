@@ -95,12 +95,13 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - [files](/guides/file-storage/) in an S3-compatible bucket
 - full-text [search](/guides/search/) with Elasticsearch
 - the read-only [GraphQL](/guides/graphql/) API
+- [questions in plain language](/guides/questions/) through the Claude API or a server with the OpenAI chat completions API
 - [Kubernetes](/guides/kubernetes/) with the same Helm chart, network rules and cluster-loss drill as NestJS
 - [Google Cloud Run](/guides/serverless/#google-cloud-run) with the same service, migration job and deploy script as NestJS
 - audit log, drafts, soft delete, read receipts
 - metrics, StatsD, logs, alert rules and the live system status, [usage metering](/guides/observability/#usage-metering) and [tracing](/guides/observability/#tracing)
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), MongoDB, offline clients, questions in plain language, AWS Lambda, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), MongoDB, offline clients, AWS Lambda, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
