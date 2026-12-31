@@ -13,6 +13,8 @@ security:
 
 At high security, `env` is not accepted as the secret provider on Kubernetes.
 
+This works for NestJS and [Go](/guides/go-backend/) services. A Go image has no shell and runs as user 65532; everything else is the same.
+
 You get a Helm chart in `deploy/helm/<project>/`, a namespace manifest, scripts for a local cluster, and a project-specific guide in `docs/kubernetes.generated.md`.
 
 ## Try it locally
