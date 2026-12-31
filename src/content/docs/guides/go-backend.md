@@ -35,6 +35,8 @@ The generated README has the full steps, with the settings that must be there fi
 | `internal/modules/<domain>/<entity>/<entity>.generated.go` | the type and the description of an entity | StackFoundry |
 | `internal/modules/<domain>/<entity>/<entity>.go` | your rules about the entity | you |
 | `internal/app/extensions.go` | your own routes | you |
+| `internal/app/event-handlers.go` | what you do about the events of other services | you |
+| `internal/app/sagas.go` | your [sagas](/guides/sagas/) | you |
 | `internal/security/policy-extensions.go` | your changes to permissions | you |
 | `internal/database/migrations/` | one SQL file per migration | StackFoundry |
 | `internal/platform/` | the code that all services share, with its tests | StackFoundry |
@@ -85,10 +87,11 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - REST: lists, filters, [record tools](/guides/record-tools/), reports and bulk changes
 - sign-in with `jwt`, `keycloak` or `oidc`, and [access policies](/guides/access-policies/)
 - one tenant, or [many tenants](/guides/multi-tenancy/) in one database (`tenancy.mode: shared`), with quotas and with restore and export of one tenant
+- [events](/guides/events/) over NATS or MQTT, [event handlers](/guides/event-consumers/), sagas, and live updates over SSE and WebSocket
 - audit log, drafts, soft delete, read receipts
 - metrics, StatsD, logs, alert rules and the live system status
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), messaging, search, file storage, cache, GraphQL, gRPC, MongoDB, scheduled jobs, usage metering, tracing, access rules at runtime, MessagePack, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), search, file storage, cache, GraphQL, gRPC, MongoDB, scheduled jobs, usage metering, tracing, access rules at runtime, MessagePack, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
