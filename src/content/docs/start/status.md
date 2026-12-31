@@ -57,6 +57,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | Federated reads (`@Federated`) | yes | platform role, `shared` tenancy |
 | Usage metering per tenant, caller and route | yes | `observability.metering: true` |
 | Serverless on AWS Lambda | yes | `mode: api`; see the [guide](/guides/serverless/) for what is refused |
+| Google Cloud Run | yes | `mode: api`; not yet tried on a real Google account; see the [guide](/guides/serverless/) |
 
 ## Not available yet
 
