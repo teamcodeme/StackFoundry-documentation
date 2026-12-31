@@ -26,6 +26,10 @@ Each entity has a field for one record and one for a page. The schema is written
 
 Tenancy, roles, rows, drafts and soft delete work as in REST. A field you may not read is `null`. Endpoint access needs a token, even for public data.
 
+## NestJS services made before 31 December 2026
+
+A short question could keep such a service busy without end. Update StackFoundry and run `stackfoundry generate` again to get the fix. Go services never had this fault.
+
 ## Limits
 
 - queries only: no mutations or subscriptions
