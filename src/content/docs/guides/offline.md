@@ -15,7 +15,7 @@ The API gets `GET /api/sync` and two headers on single writes. The [TypeScript S
 ## In an application
 
 ```ts
-const offline = new OfflineClient(api, new IndexedDbStore(), { resources: ['products'] });
+const offline = new OfflineClient(api, new IndexedDbStore(`shop-${userId}`), { resources: ['products'] });
 
 await offline.sync();                                      // send what waits, then fetch
 const id = await offline.create('products', product);      // works without a connection
@@ -23,7 +23,7 @@ await offline.update('products', id, { name: 'New name' });
 await offline.list('products');
 ```
 
-`IndexedDbStore` works in browsers, installed web apps and Ionic. `OfflineStore` has three methods, so you can keep records somewhere else, such as SQLite in a desktop application.
+The store has a name: use one per person, so that two people on one device never see each other's records. `IndexedDbStore` works in browsers, installed web apps and Ionic. `OfflineStore` has three methods, so you can keep records somewhere else, such as SQLite in a desktop application.
 
 ## Conflicts
 
