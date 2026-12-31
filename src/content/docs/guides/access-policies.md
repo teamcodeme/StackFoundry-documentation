@@ -59,6 +59,47 @@ curl -s http://localhost:3000/api/admin/policies/simulate \
 
 `GET /api/admin/policies` shows the whole matrix, and `GET /api/admin/audit` the audit log.
 
+## Rules while the application runs
+
+The policies above are part of the code, so changing them takes a release. With `security.accessRules: true`, an administrator can also add rules that work within seconds: take access away from one person, or give a team one more permission until Friday.
+
+```yaml title="config/stackfoundry.config.yaml"
+security:
+  accessRules: true
+```
+
+```bash
+curl -s http://localhost:3000/api/admin/access-rules \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"permission":"product:update","effect":"allow","role":"ROLE_USER","reason":"Stock count","expiresAt":"2027-01-08T18:00:00Z"}'
+```
+
+With tenants, the address is `/api/platform/access-rules`, for platform administrators only. A rule holds for every tenant, or for one with `tenantId`.
+
+| Field | Meaning |
+|---|---|
+| `permission` | such as `product:update`, `product:*`, or `*` (only to deny) |
+| `effect` | `allow` or `deny` |
+| `role` or `subject` | a role, or one person: the `sub` of their token |
+| `reason` | required, and kept in the audit log |
+| `expiresAt` | optional: the rule ends by itself |
+
+- A rule for a person decides about that person. If one of them denies, the person is denied.
+- A rule for a role changes which roles grant the permission. Somebody with another granting role keeps access.
+- To allow only one role, deny the role `*` and allow that role.
+
+Rules count for REST, GraphQL, gRPC, exports and live events. They cannot change public actions, row or field policies, or the permissions for administration, so nobody can lock the administrators out.
+
+If the application cannot read the rules for five minutes, signed-in people get a 503 until it can.
+
+:::caution
+A database restore also brings back older rules. Somebody you denied after the backup has access again. The generated runbook `disaster-recovery/runbooks/access-rules.md` shows how to repeat later changes first.
+:::
+
+A rule does not end a session. To stop an account completely, disable it in your identity provider.
+
+The simulation above knows the rules: add `"subject":"<sub>"` to see what one person may do, and which rules decided it.
+
 ## Widening access later
 
 When a change lets more people do something, the plan lists it and waits for `--approve access`. Narrowing access needs no approval.

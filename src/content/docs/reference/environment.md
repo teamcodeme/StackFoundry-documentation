@@ -83,6 +83,14 @@ With `jobs: true`.
 | `JOBS_RETRY_MS` | `30000` | wait before the second attempt; longer each time |
 | `JOBS_RETENTION_DAYS` | `30` | how long ended runs are kept |
 
+## Access rules
+
+With `security.accessRules: true`.
+
+| Variable | Default | Notes |
+|---|---|---|
+| `ACCESS_RULES_REFRESH_MS` | `5000` | how old the rules in memory may be before they are read again |
+
 ## Metrics and tracing
 
 | Variable | Default | Notes |

@@ -81,6 +81,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `security.secrets.provider` | `env`, `kubernetes`, `vault`, `aws-secrets-manager`, `gcp-secret-manager`, `azure-key-vault` | `env` |
 | `security.cors.origins` | list of exact http(s) addresses | `[]` |
 | `security.policies.<Entity>` | see [Access policies](/guides/access-policies/) | |
+| `security.accessRules` | `true`, `false` | `false` ([rules while the application runs](/guides/access-policies/#rules-while-the-application-runs)) |
 
 Each policy can have `read`, `create`, `update` and `delete` (role lists), `rows` (`all` or `owner`), `rowsBypass` (roles) and `fields.<name>.read` and `.write` (roles). `fields.<name>.personal: true` marks personal data that [anonymize](/guides/record-tools/#anonymize) removes.
 
