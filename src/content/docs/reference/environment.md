@@ -39,6 +39,7 @@ With one database per tenant:
 | `TENANT_DATABASE_URL` | `DATABASE_URL` | server and role for tenant databases |
 | `TENANT_DATABASE_CACHE` | `50` | tenants with open connections |
 | `TENANT_DATABASE_POOL_SIZE` | `3` | connections per tenant |
+| `TENANT_MOVE_GRACE_MS` | `5000` | `hybrid` only: how long `tenants:move` waits for requests that began before the move (0 to 60000) |
 
 ## Sign-in
 
