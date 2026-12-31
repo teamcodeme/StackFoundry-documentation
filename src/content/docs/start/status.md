@@ -3,7 +3,7 @@ title: What works today
 description: Supported, partly supported and planned features, as of phase 5.
 ---
 
-This page describes the `development` branch on 31 December 2026 (commit `314bee1`, after PR 137), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
+This page describes the `development` branch on 31 December 2026 (commit `3567e1a`, after PR 138), during phase 5 of the [roadmap](/about/roadmap/). "Works" means StackFoundry generates it and the repository's own CI tests it.
 
 To check your own project, run `stackfoundry inspect --format human`. The CLI is the final word if it disagrees with this page.
 
@@ -59,6 +59,7 @@ To check your own project, run `stackfoundry inspect --format human`. The CLI is
 | gRPC-Web for browsers | yes | off until `GRPC_WEB_ENABLED=true` |
 | Federated reads (`@Federated`) | yes | platform role, `shared` tenancy |
 | Usage metering per tenant, caller and route | yes | `observability.metering: true` |
+| [Scheduled jobs](/guides/scheduled-jobs/) | yes | `jobs: true`; not on AWS Lambda |
 | Serverless on AWS Lambda | yes | `mode: api`; see the [guide](/guides/serverless/) for what is refused |
 | Google Cloud Run | yes | `mode: api`; not yet tried on a real Google account; see the [guide](/guides/serverless/) |
 

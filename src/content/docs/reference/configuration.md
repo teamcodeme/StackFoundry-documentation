@@ -63,6 +63,7 @@ The schema also knows the names of [planned stacks](/start/status/), such as `go
 | `observability.metrics` | `true`, `false` | `true` |
 | `observability.tracing` | `true`, `false` | `false` |
 | `observability.metering` | `true`, `false` | `false` |
+| `jobs` | `true`, `false` | `false` ([scheduled jobs](/guides/scheduled-jobs/)) |
 | `deployment.docker` | `true`, `false` | `true` |
 | `deployment.kubernetes` | `true`, `false` | `false` |
 | `deployment.serverless` | `aws-lambda`, `google-cloud-run` | off |

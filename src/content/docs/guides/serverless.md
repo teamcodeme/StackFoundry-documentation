@@ -59,7 +59,7 @@ Each instance keeps its own database pool. Keep `ReservedConcurrency` (default 2
 
 ### Not supported on Lambda yet
 
-The generator refuses these with a message: `mode: fullstack`, `deployment.kubernetes`, gateway topologies, messaging, search, the response cache, MongoDB documents, `api.grpc`, `tenancy.mode: database` and usage metering.
+The generator refuses these with a message: `mode: fullstack`, `deployment.kubernetes`, gateway topologies, messaging, search, the response cache, MongoDB documents, `api.grpc`, `tenancy.mode: database`, usage metering and scheduled jobs.
 
 ## Google Cloud Run
 
@@ -75,7 +75,7 @@ security:
 The generator writes the service, a migration job and a deploy script to `infrastructure/serverless/`. The script fills in what differs between environments, makes a backup, runs the migration job, and replaces the service only when the job succeeded. Run it with `--render` first: it then prints the files and changes nothing. It stops and names any setting that is missing; the runbook explains them.
 
 - The image is named by digest and every secret by version, so a new instance cannot start with other code or another password.
-- With messaging, search or usage metering, one instance always runs. Without them the service goes down to zero.
+- With messaging, search, usage metering or scheduled jobs, one instance always runs. Without them the service goes down to zero.
 - Only the migration job can read the database owner's password. The service cannot.
 - For files in Google Cloud Storage, set `STORAGE_ENDPOINT` to `https://storage.googleapis.com`. Uploads then use the checksum that its S3-compatible interface documents (`STORAGE_CHECKSUM`).
 
