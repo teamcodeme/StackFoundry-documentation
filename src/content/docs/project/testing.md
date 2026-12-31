@@ -11,7 +11,7 @@ StackFoundry writes tests for the code it generates. They run against real servi
 | `npm run test:unit` | validators and mappers |
 | `npm run test:contract` | the API behaves as its OpenAPI file says |
 | `npm run test:security` | sign-in, policies, hardening, audit log and rate limits |
-| `npm run test:conformance` | the running service, over HTTP only, does what the API contract promises |
+| `npm run test:conformance` | the running service, seen from outside, does what the API contract promises |
 | `npm run test:dr` | backup, restore, point-in-time recovery and migration rollback |
 | `npm run test:tenancy` | tenants cannot reach each other's data (multi-tenant projects) |
 | `npm run test:web` | web app unit tests (fullstack) |
@@ -27,9 +27,9 @@ A test is also skipped when StackFoundry cannot invent a valid value, usually be
 
 ## Conformance suites
 
-`npm run test:conformance` starts the built service and talks to it only over HTTP, so the tests know nothing about the language it is written in. They prove that the [Go backend](/guides/go-backend/) behaves like the NestJS one, and Java and Python will have to pass them too. The files are in `tests/conformance`.
+`npm run test:conformance` starts the built service and talks to it only over HTTP and gRPC, so the tests know nothing about the language it is written in. They prove that the [Go backend](/guides/go-backend/) behaves like the NestJS one, and Java and Python will have to pass them too. The files are in `tests/conformance`.
 
-The suite for live events needs a broker: set `MESSAGING_URL`. The suites do not cover event handlers, sagas, gRPC, search, files, questions in plain language and references to other services yet. The generated tests above cover those for NestJS.
+The suite for live events needs a broker: set `MESSAGING_URL`. The suites do not cover event handlers, sagas, search, files, questions in plain language and references to other services yet. The generated tests above cover those for NestJS.
 
 ## Your own tests
 

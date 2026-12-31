@@ -18,6 +18,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0078: The native Go backend, part 1](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0078-native-go-backend.md)
 - [0079: Go backend, part 2: shared tenancy](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0079-go-shared-tenancy.md)
 - [0080: Go backend, part 3: events between services](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0080-go-events-between-services.md)
+- [0081: gRPC in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0081-go-grpc.md)
 - [0004: Selectable frontend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0004-frontend-targets.md)
 - [0005: CRUDForge as optional Angular provider](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0005-crudforge-provider.md)
 

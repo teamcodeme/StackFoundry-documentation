@@ -88,10 +88,11 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - sign-in with `jwt`, `keycloak` or `oidc`, and [access policies](/guides/access-policies/)
 - one tenant, or [many tenants](/guides/multi-tenancy/) in one database (`tenancy.mode: shared`), with quotas and with restore and export of one tenant
 - [events](/guides/events/) over NATS or MQTT, [event handlers](/guides/event-consumers/), sagas, and live updates over SSE and WebSocket
+- the read-only [gRPC](/guides/grpc/) API with its health check, and gRPC-Web for browsers
 - audit log, drafts, soft delete, read receipts
 - metrics, StatsD, logs, alert rules and the live system status
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), search, file storage, cache, GraphQL, gRPC, MongoDB, scheduled jobs, usage metering, tracing, access rules at runtime, MessagePack, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: tenancy modes `schema`, `database` and `hybrid`, reads across tenants (`tenancy.federation`), search, file storage, cache, GraphQL, MongoDB, scheduled jobs, usage metering, tracing, access rules at runtime, MessagePack, offline clients, questions in plain language, Kubernetes, serverless, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
