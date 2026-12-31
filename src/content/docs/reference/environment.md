@@ -91,6 +91,18 @@ With `security.accessRules: true`.
 |---|---|---|
 | `ACCESS_RULES_REFRESH_MS` | `5000` | how old the rules in memory may be before they are read again |
 
+## Broadcasts
+
+With `tenancy.federation: true` and a `@Federated` entity that has a unique field.
+
+| Variable | Default | Notes |
+|---|---|---|
+| `BROADCAST_WORKER` | `true` | `false`: this process stores broadcasts but delivers none |
+| `BROADCAST_CONCURRENCY` | `5` | tenants at the same time in one process |
+| `BROADCAST_POLL_MS` | `2000` | how often a process looks for waiting deliveries |
+| `BROADCAST_RETRY_MS` | `10000` | wait before the first new try; it grows with each one |
+| `BROADCAST_RETENTION_DAYS` | `30` | how long finished broadcasts are kept |
+
 ## Metrics and tracing
 
 | Variable | Default | Notes |

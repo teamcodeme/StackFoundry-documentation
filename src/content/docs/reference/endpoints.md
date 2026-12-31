@@ -47,6 +47,8 @@ With tenants:
 | `GET`, `POST /api/platform/access-rules`, `PUT`, `DELETE .../{id}` | [access rules](/guides/access-policies/#rules-while-the-application-runs) | platform administrators |
 | `GET /api/platform/jobs`, `.../{name}/runs`, `POST .../{name}/run` | [scheduled jobs](/guides/scheduled-jobs/) | platform administrators |
 | `GET /api/{resource}/federated?tenants=a,b` | read a `@Federated` entity across the named tenants | platform administrators (`platform:federated`) |
+| `POST /api/{resource}/broadcast` | [save one record in many tenants](/guides/multi-tenancy/#save-one-record-in-many-tenants-broadcasts) | platform administrators (`platform:broadcast`) |
+| `GET /api/platform/broadcasts`, `.../{id}`, `.../{id}/deliveries`, `POST .../{id}/retry` | results of broadcasts | platform administrators |
 
 With other features:
 
