@@ -90,7 +90,7 @@ npm run tenants:provision -w apps/api -- "$TENANT"
 npm run tenants:status -w apps/api
 ```
 
-These commands need the database owner's `DATABASE_URL`. A tenant whose database is behind on migrations gets 503 until it is migrated.
+These commands need the database owner's `DATABASE_URL`. In a Go service the same actions are commands of the program itself: `apps/api/bin/api tenants provision "$TENANT"`, and likewise `status`, `migrate` and `move`. A tenant whose database is behind on migrations gets 503 until it is migrated.
 
 ## Shared pool plus dedicated databases (hybrid)
 
