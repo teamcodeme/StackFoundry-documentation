@@ -33,6 +33,7 @@ Every important choice has a decision record in the source repository. Read one 
 - [0093: A schema for each tenant in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0093-go-schema-per-tenant.md)
 - [0094: Databases for tenants in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0094-go-tenant-databases.md)
 - [0095: Reads and broadcasts across tenants in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0095-go-reads-and-broadcasts-across-tenants.md)
+- [0096: MongoDB documents in the Go backend](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0096-go-mongodb-documents.md)
 - [0004: Selectable frontend targets](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0004-frontend-targets.md)
 - [0005: CRUDForge as optional Angular provider](https://github.com/teamcodeme/StackFoundry/blob/development/docs/adr/0005-crudforge-provider.md)
 

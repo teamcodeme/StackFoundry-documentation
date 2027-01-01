@@ -94,6 +94,7 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - [scheduled jobs](/guides/scheduled-jobs/): write them in `internal/app/jobs.go`; each time runs once over all replicas
 - the [response cache](/guides/cache/), encrypted and apart per tenant, and one rate limit for all replicas
 - [files](/guides/file-storage/) in an S3-compatible bucket
+- [MongoDB documents](/guides/mongodb/) for `@Document` entities, next to the tables in PostgreSQL
 - full-text [search](/guides/search/) with Elasticsearch
 - the read-only [GraphQL](/guides/graphql/) API
 - [questions in plain language](/guides/questions/) through the Claude API or a server with the OpenAI chat completions API
@@ -104,6 +105,6 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - metrics, StatsD, logs, alert rules and the live system status, [usage metering](/guides/observability/#usage-metering) and [tracing](/guides/observability/#tracing)
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: MongoDB, AWS Lambda, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: AWS Lambda, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
