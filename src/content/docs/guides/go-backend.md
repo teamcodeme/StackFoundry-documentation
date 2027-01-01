@@ -87,6 +87,7 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - REST: lists, filters, [record tools](/guides/record-tools/), reports and bulk changes
 - sign-in with `jwt`, `keycloak` or `oidc`, and [access policies](/guides/access-policies/)
 - one tenant, or [many tenants](/guides/multi-tenancy/) in shared tables (`tenancy.mode: shared`), in a schema each (`schema`), in a database each (`database`), or with a database for some of them (`hybrid`), with quotas and with restore and export of one tenant
+- [reads and broadcasts across tenants](/guides/multi-tenancy/) for the platform operator (`tenancy.federation`)
 - [events](/guides/events/) over NATS or MQTT, [event handlers](/guides/event-consumers/), sagas, and live updates over SSE and WebSocket
 - the read-only [gRPC](/guides/grpc/) API with its health check, and gRPC-Web for browsers
 - [MessagePack](/project/rest-api/) next to JSON, and [access rules](/guides/access-policies/) that administrators change while the service runs
@@ -103,6 +104,6 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - metrics, StatsD, logs, alert rules and the live system status, [usage metering](/guides/observability/#usage-metering) and [tracing](/guides/observability/#tracing)
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: reads across tenants (`tenancy.federation`), MongoDB, AWS Lambda, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: MongoDB, AWS Lambda, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
