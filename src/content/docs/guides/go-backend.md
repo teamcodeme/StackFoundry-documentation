@@ -101,10 +101,11 @@ A `pattern` in the schema is a JavaScript expression, because web clients use it
 - [offline clients](/guides/offline/), with the same SDK as for NestJS
 - [Kubernetes](/guides/kubernetes/) with the same Helm chart, network rules and cluster-loss drill as NestJS
 - [Google Cloud Run](/guides/serverless/#google-cloud-run) with the same service, migration job and deploy script as NestJS
+- [several services](/guides/microservices/) behind the gateway, which check references to records of each other over gRPC or REST
 - audit log, drafts, soft delete, read receipts
 - metrics, StatsD, logs, alert rules and the live system status, [usage metering](/guides/observability/#usage-metering) and [tracing](/guides/observability/#tracing)
 - encrypted backups, restore, drills, and safe regeneration after a schema change
 
-Not yet: AWS Lambda, several services with a gateway, and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has all of them.
+Not yet: AWS Lambda and full-stack projects. `generate` refuses these for Go and names the setting. NestJS has both.
 
 A project cannot switch from NestJS to Go in place, because the migration files have another form.
