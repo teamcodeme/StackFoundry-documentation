@@ -3,7 +3,7 @@ title: MongoDB documents
 description: Store nested data as documents next to your PostgreSQL tables.
 ---
 
-NestJS and [Go](/guides/go-backend/) services have documents, with the same collections and routes, so a project keeps its documents when it changes the language.
+NestJS and [Go](/guides/go-backend/) services have documents, with the same collections, routes and backups.
 
 Use a document entity for data with nested parts that belong together. PostgreSQL stays: it holds your other entities, users and the audit log.
 
